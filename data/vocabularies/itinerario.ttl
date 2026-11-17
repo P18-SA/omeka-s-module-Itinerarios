@@ -1,0 +1,36 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix itinerario: <https://github.com/P18-SA/omeka-s-module-Itinerarios/blob/main/data/vocabularies/itinerario.ttl#> .
+
+# Vocabulario del módulo Itinerarios para Omeka S (GPL-3.0).
+# El espacio de nombres apunta a este mismo archivo, así que se puede consultar.
+
+itinerario:Itinerary a rdfs:Class ;
+    rdfs:label "Itinerary"@en, "Itinerario"@es ;
+    rdfs:comment "A route made of ordered stops, each one a described resource with a location."@en ,
+        "Recorrido formado por paradas ordenadas; cada parada es un recurso descrito con su ubicación."@es .
+
+itinerario:stop a rdf:Property ;
+    rdfs:label "Stop"@en, "Parada"@es ;
+    rdfs:comment "A resource visited by the itinerary. The order of the values is the order of the route. Annotate each value with itinerario:note."@en ,
+        "Recurso que visita el itinerario. El orden de los valores es el orden del recorrido. Cada valor se puede anotar con itinerario:note."@es .
+
+itinerario:note a rdf:Property ;
+    rdfs:label "Stop note"@en, "Nota de la parada"@es ;
+    rdfs:comment "Optional text about a stop within this itinerary. Used as an annotation of an itinerario:stop value."@en ,
+        "Texto opcional sobre una parada dentro de este itinerario. Se usa como anotación de un valor de itinerario:stop."@es .
+
+itinerario:estimatedDistance a rdf:Property ;
+    rdfs:label "Estimated distance"@en, "Distancia estimada"@es ;
+    rdfs:comment "Length of the route in meters, as walked or driven. If empty, the API reports the straight-line distance between stops."@en ,
+        "Largo del recorrido en metros, tal como se camina o se maneja. Si está vacío, la API informa la distancia en línea recta entre paradas."@es .
+
+itinerario:estimatedDuration a rdf:Property ;
+    rdfs:label "Estimated duration"@en, "Duración estimada"@es ;
+    rdfs:comment "Time needed to complete the route, as an ISO 8601 duration (PT2H30M) or free text."@en ,
+        "Tiempo para hacer el recorrido, como duración ISO 8601 (PT2H30M) o texto libre."@es .
+
+itinerario:travelMode a rdf:Property ;
+    rdfs:label "Travel mode"@en, "Modo de recorrido"@es ;
+    rdfs:comment "How the route is meant to be done: on foot, by bicycle, by car."@en ,
+        "Cómo se hace el recorrido: a pie, en bicicleta, en auto."@es .
