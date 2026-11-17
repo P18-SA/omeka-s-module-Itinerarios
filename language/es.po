@@ -1,0 +1,59 @@
+# Traducción al español del módulo Itinerarios para Omeka S.
+# Copyright (C) 2026 Súbito Red Desarrollos S.R.L.
+# Se distribuye con la misma licencia que el módulo (GPL-3.0).
+#
+# Después de editar: python3 scripts/compilar_traducciones.py
+msgid ""
+msgstr ""
+"Project-Id-Version: Itinerarios 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/P18-SA/omeka-s-module-Itinerarios/issues\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "The Itinerarios module requires the Mapping module. Install and activate Mapping first."
+msgstr "El módulo Itinerarios necesita el módulo Mapping. Instalá y activá Mapping primero."
+
+msgid "The vocabulary prefix \"%s\" is already used by another vocabulary."
+msgstr "El prefijo de vocabulario «%s» ya lo usa otro vocabulario."
+
+msgid "Itinerary"
+msgstr "Itinerario"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Name of the itinerary."
+msgstr "Nombre del itinerario."
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "What the route is about and who it is for."
+msgstr "De qué trata el recorrido y a quién está dirigido."
+
+msgid "Stops"
+msgstr "Paradas"
+
+msgid "Items visited by the route, in order. Drag the values to reorder them. Use the annotation button of each stop to add a note."
+msgstr "Ítems que visita el recorrido, en orden. Arrastrá los valores para cambiar el orden. Con el botón de anotación de cada parada se le agrega una nota."
+
+msgid "Estimated distance (meters)"
+msgstr "Distancia estimada (metros)"
+
+msgid "Length of the route as walked or driven. If empty, the straight-line distance between stops is shown."
+msgstr "Largo del recorrido tal como se camina o se maneja. Si queda vacío, se muestra la distancia en línea recta entre paradas."
+
+msgid "Estimated duration"
+msgstr "Duración estimada"
+
+msgid "Time needed to complete the route."
+msgstr "Tiempo para hacer el recorrido."
+
+msgid "Travel mode"
+msgstr "Modo de recorrido"
+
+msgid "On foot, by bicycle, by car…"
+msgstr "A pie, en bicicleta, en auto…"
