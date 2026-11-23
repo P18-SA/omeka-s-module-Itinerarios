@@ -1,0 +1,74 @@
+<?php
+/**
+ * Bloque «Itinerario» del sitio público.
+ *
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Omeka\Api\Representation\ItemRepresentation $itinerary
+ * @var array $route Recorrido calculado por Itinerarios\Route
+ * @var int $height
+ * @var bool $showList
+ * @var string $geojsonUrl
+ */
+$escape = $this->plugin('escapeHtml');
+$translate = $this->plugin('translate');
+$distance = function ($meters) {
+    if ($meters === null || $meters === '') {
+        return null;
+    }
+    $meters = (float) $meters;
+    return $meters >= 1000
+        ? number_format($meters / 1000, 1, ',', '.') . ' km'
+        : number_format($meters, 0, ',', '.') . ' m';
+};
+$located = count(array_filter($route['stops'], function ($s) { return $s['latitude'] !== null; }));
+$length = $route['estimated_distance'] !== null ? $distance($route['estimated_distance']) : ($route['straight_line_distance'] ? $distance($route['straight_line_distance']) : null);
+$duration = $route['estimated_duration'];
+if ($duration && preg_match('/^PT(?:(\d+)H)?(?:(\d+)M)?$/', $duration, $m)) {
+    $duration = trim((!empty($m[1]) ? $m[1] . ' h ' : '') . (!empty($m[2]) ? $m[2] . ' min' : ''));
+}
+$headingId = 'itinerario-' . $itinerary->id();
+?>
+<section class="itinerario-bloque" aria-labelledby="<?php echo $headingId; ?>">
+    <h2 id="<?php echo $headingId; ?>" class="itinerario-titulo"><?php echo $itinerary->link($itinerary->displayTitle()); ?></h2>
+    <?php if ($description = $itinerary->displayDescription()): ?>
+    <p class="itinerario-descripcion"><?php echo $escape($description); ?></p>
+    <?php endif; ?>
+
+    <ul class="itinerario-datos">
+        <li><?php echo sprintf($escape($translate('%d stops')), count($route['stops'])); // @translate ?></li>
+        <?php if ($length): ?>
+        <li><?php echo $escape($length); ?><?php if ($route['estimated_distance'] === null): ?> <span class="itinerario-aclaracion"><?php echo $escape($translate('in a straight line')); // @translate ?></span><?php endif; ?></li>
+        <?php endif; ?>
+        <?php if ($duration): ?><li><?php echo $escape($duration); ?></li><?php endif; ?>
+        <?php if ($route['travel_mode']): ?><li><?php echo $escape($route['travel_mode']); ?></li><?php endif; ?>
+    </ul>
+
+    <?php if ($located): ?>
+    <div class="itinerario-mapa" style="height: <?php echo (int) $height; ?>px"
+        role="region" aria-label="<?php echo $escape($translate('Map of the route')); // @translate ?>"
+        data-route="<?php echo $escape(json_encode($route)); ?>"></div>
+    <?php endif; ?>
+
+    <?php if ($showList || !$located): ?>
+    <ol class="itinerario-paradas">
+        <?php foreach ($route['stops'] as $stop): ?>
+        <li class="itinerario-parada">
+            <span class="itinerario-numero" aria-hidden="true"><?php echo (int) $stop['order']; ?></span>
+            <div>
+                <a href="<?php echo $escape($stop['url']); ?>"><?php echo $escape($stop['o:title']); ?></a>
+                <?php if ($stop['note']): ?><p class="itinerario-nota"><?php echo $escape($stop['note']); ?></p><?php endif; ?>
+                <?php if ($stop['distance_from_previous']): ?>
+                <p class="itinerario-tramo"><?php echo sprintf($escape($translate('%s from the previous stop')), $escape($distance($stop['distance_from_previous']))); // @translate ?></p>
+                <?php elseif ($stop['latitude'] === null): ?>
+                <p class="itinerario-tramo"><?php echo $escape($translate('No location on the map')); // @translate ?></p>
+                <?php endif; ?>
+            </div>
+        </li>
+        <?php endforeach; ?>
+    </ol>
+    <?php endif; ?>
+
+    <p class="itinerario-descarga">
+        <a href="<?php echo $escape($geojsonUrl); ?>" download><?php echo $escape($translate('Download route (GeoJSON)')); // @translate ?></a>
+    </p>
+</section>

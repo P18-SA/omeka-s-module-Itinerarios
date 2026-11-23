@@ -1,0 +1,76 @@
+/* Itinerarios: bloque público y vista previa del panel. El color sale de
+   --itinerario-color, que el tema puede redefinir. */
+.itinerario-bloque,
+.itinerario-vista-previa {
+    --itinerario-color: #c4141a;
+}
+
+.itinerario-bloque { margin: 2rem 0; }
+.itinerario-titulo { margin-bottom: .25rem; }
+.itinerario-descripcion { margin-top: 0; }
+
+.itinerario-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    list-style: none;
+    margin: .5rem 0 1rem;
+    padding: 0;
+    font-weight: 600;
+}
+.itinerario-aclaracion { font-weight: 400; opacity: .75; }
+
+.itinerario-mapa {
+    width: 100%;
+    max-height: 70vh;
+    min-height: 220px;
+    border-radius: 8px;
+    z-index: 0;
+}
+
+.itinerario-marcador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--itinerario-color, #c4141a);
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+    color: #fff;
+    font: 700 14px/1 system-ui, sans-serif;
+}
+
+.itinerario-paradas { list-style: none; margin: 1.25rem 0; padding: 0; }
+.itinerario-parada {
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+    padding: .6rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .1);
+}
+.itinerario-numero {
+    flex: 0 0 auto;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--itinerario-color, #c4141a);
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.itinerario-parada a { font-weight: 600; }
+.itinerario-nota, .itinerario-tramo { margin: .2rem 0 0; font-size: .92em; }
+.itinerario-tramo { opacity: .75; }
+.itinerario-descarga { font-size: .92em; }
+
+@media (max-width: 640px) {
+    .itinerario-mapa { max-height: 55vh; }
+}
+
+/* Panel de administración */
+.itinerario-vista-previa { margin: 1.5rem 0; }
+.itinerario-vista-previa .itinerario-mapa { height: 360px; }
+.itinerario-vista-previa-estado { margin: .5rem 0; font-size: .9em; }
+.itinerario-solo-ubicados { margin: .5rem 0; padding: .4rem .6rem; background: #fdeced; border-radius: 4px; font-size: .9em; }
