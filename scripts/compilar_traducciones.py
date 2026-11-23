@@ -9,6 +9,9 @@ import struct
 from pathlib import Path
 
 LANGUAGE = Path(__file__).resolve().parent.parent / "language"
+# Omeka elige el .mo por el locale exacto (es_419 no recurre a es), así que cada
+# idioma se copia también a sus variantes regionales habituales.
+VARIANTES = {"es": ["es_419"]}
 
 
 def leer_po(ruta):
@@ -48,5 +51,7 @@ def escribir_mo(mensajes, ruta):
 
 for po in sorted(LANGUAGE.glob("*.po")):
     mensajes = leer_po(po)
-    escribir_mo(mensajes, po.with_suffix(".mo"))
-    print(f"{po.name}: {len(mensajes) - 1} mensajes -> {po.with_suffix('.mo').name}")
+    destinos = [po.with_suffix(".mo")] + [po.with_name(f"{v}.mo") for v in VARIANTES.get(po.stem, [])]
+    for mo in destinos:
+        escribir_mo(mensajes, mo)
+    print(f"{po.name}: {len(mensajes) - 1} mensajes -> {', '.join(m.name for m in destinos)}")

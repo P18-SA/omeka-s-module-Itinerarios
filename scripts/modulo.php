@@ -11,8 +11,8 @@
  * Actúa como el primer usuario con rol global_admin.
  */
 [, $accion, $moduloId] = $argv + [null, null, null];
-if (!in_array($accion, ['estado', 'instalar', 'desinstalar', 'activar', 'desactivar'], true) || !$moduloId) {
-    fwrite(STDERR, "Uso: php modulo.php estado|instalar|desinstalar|activar|desactivar <Modulo>\n");
+if (!in_array($accion, ['estado', 'instalar', 'desinstalar', 'activar', 'desactivar', 'actualizar'], true) || !$moduloId) {
+    fwrite(STDERR, "Uso: php modulo.php estado|instalar|desinstalar|activar|desactivar|actualizar <Modulo>\n");
     exit(2);
 }
 
@@ -37,6 +37,7 @@ try {
         case 'desinstalar': $manager->uninstall($modulo); break;
         case 'activar': $manager->activate($modulo); break;
         case 'desactivar': $manager->deactivate($modulo); break;
+        case 'actualizar': $manager->upgrade($modulo); break;
     }
 } catch (Throwable $e) {
     fwrite(STDERR, get_class($e) . ': ' . $e->getMessage() . "\n");

@@ -1,0 +1,26 @@
+<?php
+/**
+ * Se agrega al final del formulario de ítems del panel (agregar y editar).
+ * El script solo actúa si el formulario tiene el campo de paradas.
+ *
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ */
+$translate = $this->plugin('translate');
+$this->headLink()->appendStylesheet($this->assetUrl('vendor/leaflet/dist/leaflet.css', 'Mapping'));
+$this->headLink()->appendStylesheet($this->assetUrl('css/itinerarios.css', 'Itinerarios'));
+$this->headScript()->appendFile($this->assetUrl('vendor/leaflet/dist/leaflet.js', 'Mapping'));
+$this->headScript()->appendFile($this->assetUrl('js/itinerario-mapa.js', 'Itinerarios'));
+$this->headScript()->appendFile($this->assetUrl('js/itinerario-editor.js', 'Itinerarios'), 'text/javascript', ['defer' => 'defer']);
+$texts = [
+    'title' => $translate('Route preview'), // @translate
+    'empty' => $translate('Add stops to see the route on the map.'), // @translate
+    'loading' => $translate('Loading the route…'), // @translate
+    'summary' => $translate('%1$d stops, %2$s km in a straight line.'), // @translate
+    'withoutLocation' => $translate('%d without a location on the map.'), // @translate
+    'error' => $translate('The preview could not be loaded.'), // @translate
+    'onlyLocated' => $translate('Showing only items with a location on the map.'), // @translate
+];
+?>
+<div id="itinerario-editor-config" hidden
+    data-preview-url="<?php echo $this->escapeHtml($this->url('admin/itinerarios-vista-previa')); ?>"
+    data-texts="<?php echo $this->escapeHtml(json_encode($texts)); ?>"></div>

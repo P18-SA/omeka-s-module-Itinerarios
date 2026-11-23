@@ -4,7 +4,7 @@
 
 <p align="center">Módulo de Omeka S para armar recorridos georreferenciados con paradas ordenadas.</p>
 
-> **Estado: en desarrollo (0.1.0).** Ya se instala y define el modelo de itinerario con su API. Faltan el editor de paradas con mapa, el bloque de página y la exportación GeoJSON. La primera versión estable (v1.0.0) está prevista para diciembre de 2026.
+> **Estado: en desarrollo (0.2.0).** Ya tiene el modelo de itinerario con su API, el editor con vista previa en el mapa, el bloque de página y la descarga en GeoJSON. La primera versión estable (v1.0.0) está prevista para diciembre de 2026.
 
 ## Tabla de contenidos
 
@@ -45,19 +45,40 @@ Nace del piloto **Florida Abierta** (Intendencia de Florida, Uruguay), dentro de
 
 *Se completa con capturas cuando exista la primera versión.*
 
-**Lo que ya funciona (0.1.0):**
+### Crear un itinerario (panel de administración)
 
 1. En el panel de Omeka S, ir a **Elementos → Agregar** y elegir la plantilla **Itinerario**.
-2. Completar título, descripción y, si se conocen, distancia, duración y modo de recorrido.
-3. **Agregar las paradas.** En el campo **Paradas**, elegir con «Elemento» las fichas que visita el recorrido; conviene que tengan su punto de Mapping.
+2. Completar título y descripción. Si se conocen, cargar también distancia, duración y modo de recorrido. La imagen se agrega como medio del ítem, y la visibilidad pública o privada es la de cualquier ítem.
+3. **Agregar las paradas.** En el campo **Paradas**, el botón «Elemento» abre la lista de ítems.
+   - Desde ese campo, la lista muestra **solo los ítems con ubicación en Mapping** y lo avisa arriba.
 4. **Ordenarlas** arrastrando los valores: ese orden es el del recorrido.
-5. **Agregar una nota a una parada,** por ejemplo «Punto de partida, frente a la Jefatura», con el botón de anotación del valor. La nota se escribe en la propiedad *Stop note*.
+5. **Nota de una parada,** por ejemplo «Punto de partida, frente a la Jefatura»: con el botón de anotación del valor, en la propiedad *Stop note*.
+6. **Vista previa del recorrido.** Debajo del campo, el mapa se actualiza solo al agregar, quitar o reordenar paradas, antes de guardar. En la ficha del itinerario guardado se ve el mismo mapa y el enlace de descarga.
 
-**Lo que se agrega en las próximas versiones:**
+**Permisos:** los de Omeka. Un usuario *Author* crea y edita sus propios itinerarios; un *Editor*, todos.
 
-- Un editor propio con búsqueda de fichas georreferenciadas y vista previa en el mapa.
-- El bloque de página **Itinerario** para mostrarlo en el sitio.
-- La descarga en GeoJSON.
+### Mostrarlo en el sitio (bloque de página)
+
+1. En la página del sitio, agregar el bloque **Itinerario**.
+2. Elegir el itinerario, el alto del mapa y si se muestra la lista de paradas.
+3. El bloque muestra:
+   - un mapa de OpenStreetMap, que no pide claves de API, con las paradas numeradas y la línea del recorrido;
+   - los datos del recorrido;
+   - la lista de paradas con enlace a cada ficha y la distancia desde la anterior;
+   - el enlace de descarga GeoJSON.
+4. **En celulares,** el mapa ocupa el ancho de la pantalla y la rueda del mouse no lo mueve hasta tocarlo, para no atrapar el scroll de la página.
+5. **Personalizar el color:** el tema lo cambia con la variable CSS `--itinerario-color`.
+
+### Descargar el recorrido en GeoJSON
+
+`GET /itinerarios/{id}/geojson`, con `?site=slug` si las URL de las fichas tienen que ser las de un sitio. Devuelve:
+
+- Un `FeatureCollection` válido según RFC 7946.
+- Un `LineString` con el recorrido, que solo se incluye si hay al menos dos paradas con ubicación.
+- Un `Point` por parada, con orden, título, URL de la ficha, nota y distancia.
+- El `bbox`.
+
+**Solo se exportan itinerarios públicos y paradas públicas,** aunque quien lo pida haya iniciado sesión. La API REST agrega el enlace en `o-module-itinerarios:geojson`.
 
 ## Modelo de datos y API
 
@@ -191,6 +212,10 @@ docker compose -f compose.yml -f compose.dev.yml exec omeka php modules/Itinerar
 |---|---|
 | `Module.php` | Instalación (control de Mapping, vocabulario y plantilla), desinstalación y agregado del recorrido a la API |
 | `src/Route.php` | Cálculo del recorrido: paradas en orden, puntos de Mapping y distancias |
+| `src/GeoJson.php`, `src/Controller/GeoJsonController.php` | Descarga GeoJSON (`/itinerarios/{id}/geojson`) |
+| `src/Site/BlockLayout/Itinerario.php`, `view/common/block-layout/itinerario.phtml` | Bloque de página |
+| `src/Controller/Admin/PreviewController.php`, `asset/js/itinerario-editor.js`, `view/itinerarios/admin/` | Vista previa y filtro de paradas en el panel |
+| `asset/js/itinerario-mapa.js`, `asset/css/itinerarios.css` | Mapa con Leaflet (el de Mapping) y OpenStreetMap |
 | `config/module.ini`, `config/module.config.php` | Datos del módulo y traducciones |
 | `data/vocabularies/itinerario.ttl` | Vocabulario RDF |
 | `language/` | Traducciones (`es.po` y `es.mo`) |

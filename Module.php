@@ -12,6 +12,8 @@ namespace Itinerarios;
 
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
+use Laminas\Mvc\MvcEvent;
+use Omeka\Permissions\Acl;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Omeka\Module\AbstractModule;
 use Omeka\Module\Exception\ModuleCannotInstallException;
@@ -33,6 +35,19 @@ class Module extends AbstractModule
     public function getConfig()
     {
         return include __DIR__ . '/config/module.config.php';
+    }
+
+    public function onBootstrap(MvcEvent $event)
+    {
+        parent::onBootstrap($event);
+        $acl = $this->getServiceLocator()->get('Omeka\Acl');
+        // La descarga GeoJSON es pública; el controlador solo sirve itinerarios públicos
+        $acl->allow(null, 'Itinerarios\Controller\GeoJson');
+        // La vista previa la usa quien puede editar ítems; la API aplica sus permisos a cada ítem
+        $acl->allow(
+            [Acl::ROLE_AUTHOR, Acl::ROLE_EDITOR, Acl::ROLE_REVIEWER, Acl::ROLE_SITE_ADMIN, Acl::ROLE_GLOBAL_ADMIN],
+            'Itinerarios\Controller\Admin\Preview'
+        );
     }
 
     public function install(ServiceLocatorInterface $services)
@@ -102,6 +117,30 @@ class Module extends AbstractModule
             'rep.resource.json',
             [$this, 'filterItemJsonLd']
         );
+        // Editor del panel: vista previa del recorrido y filtro de paradas con ubicación
+        foreach (['view.add.after', 'view.edit.after'] as $evento) {
+            $sharedEventManager->attach('Omeka\Controller\Admin\Item', $evento, function (Event $event) {
+                echo $event->getTarget()->partial('itinerarios/admin/editor');
+            });
+        }
+        $sharedEventManager->attach('Omeka\Controller\Admin\Item', 'view.show.after', [$this, 'showRoute']);
+    }
+
+    /**
+     * Mapa del recorrido en la ficha de un itinerario del panel.
+     */
+    public function showRoute(Event $event)
+    {
+        $view = $event->getTarget();
+        $item = $view->item;
+        $class = $item ? $item->resourceClass() : null;
+        if (!$class || $class->term() !== self::CLASS_TERM) {
+            return;
+        }
+        echo $view->partial('itinerarios/admin/show', [
+            'route' => (new Route($this->getServiceLocator()->get('Omeka\ApiManager')))->forItinerary($item),
+            'geojsonUrl' => $item->isPublic() ? $view->url('itinerarios-geojson', ['id' => $item->id()]) : null,
+        ]);
     }
 
     public function filterApiContext(Event $event)
@@ -122,9 +161,14 @@ class Module extends AbstractModule
         if (!$item->id() || !$class || $class->term() !== self::CLASS_TERM) {
             return;
         }
-        $route = new Route($this->getServiceLocator()->get('Omeka\ApiManager'));
+        $services = $this->getServiceLocator();
+        $route = new Route($services->get('Omeka\ApiManager'));
         $jsonLd = $event->getParam('jsonLd');
         $jsonLd[self::API_PREFIX . ':route'] = $route->forItinerary($item);
+        if ($item->isPublic()) {
+            $url = $services->get('ViewHelperManager')->get('url');
+            $jsonLd[self::API_PREFIX . ':geojson'] = $url('itinerarios-geojson', ['id' => $item->id()], ['force_canonical' => true]);
+        }
         $event->setParam('jsonLd', $jsonLd);
     }
 

@@ -1,0 +1,31 @@
+<?php
+/**
+ * Mapa del recorrido en la ficha de un itinerario del panel.
+ *
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var array $route
+ * @var string|null $geojsonUrl Solo si el itinerario es público
+ */
+$translate = $this->plugin('translate');
+$escape = $this->plugin('escapeHtml');
+$this->headLink()->appendStylesheet($this->assetUrl('vendor/leaflet/dist/leaflet.css', 'Mapping'));
+$this->headLink()->appendStylesheet($this->assetUrl('css/itinerarios.css', 'Itinerarios'));
+$this->headScript()->appendFile($this->assetUrl('vendor/leaflet/dist/leaflet.js', 'Mapping'));
+$this->headScript()->appendFile($this->assetUrl('js/itinerario-mapa.js', 'Itinerarios'), 'text/javascript', ['defer' => 'defer']);
+$located = count($route['stops']) - $route['stops_without_location'];
+?>
+<div class="itinerario-vista-previa">
+    <h3><?php echo $escape($translate('Route')); // @translate ?></h3>
+    <p class="itinerario-vista-previa-estado">
+        <?php echo $escape(sprintf($translate('%1$d stops, %2$s km in a straight line.'), count($route['stops']), number_format($route['straight_line_distance'] / 1000, 1, ',', '.'))); ?>
+        <?php if ($route['stops_without_location']): ?>
+        <?php echo $escape(sprintf($translate('%d without a location on the map.'), $route['stops_without_location'])); ?>
+        <?php endif; ?>
+        <?php if ($geojsonUrl): ?>
+        <a href="<?php echo $escape($geojsonUrl); ?>"><?php echo $escape($translate('Download route (GeoJSON)')); ?></a>
+        <?php endif; ?>
+    </p>
+    <?php if ($located): ?>
+    <div class="itinerario-mapa" data-route="<?php echo $escape(json_encode($route)); ?>"></div>
+    <?php endif; ?>
+</div>

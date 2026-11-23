@@ -5,7 +5,7 @@
 # Después de editar: python3 scripts/compilar_traducciones.py
 msgid ""
 msgstr ""
-"Project-Id-Version: Itinerarios 0.1.0\n"
+"Project-Id-Version: Itinerarios 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/P18-SA/omeka-s-module-Itinerarios/issues\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -57,3 +57,57 @@ msgstr "Modo de recorrido"
 
 msgid "On foot, by bicycle, by car…"
 msgstr "A pie, en bicicleta, en auto…"
+
+msgid "Choose an itinerary"
+msgstr "Elegí un itinerario"
+
+msgid "Map height (pixels)"
+msgstr "Alto del mapa (píxeles)"
+
+msgid "Show the list of stops"
+msgstr "Mostrar la lista de paradas"
+
+msgid "There are no itineraries yet. Create an item with the \"Itinerary\" template first."
+msgstr "Todavía no hay itinerarios. Primero creá un ítem con la plantilla «Itinerario»."
+
+msgid "%d stops"
+msgstr "%d paradas"
+
+msgid "in a straight line"
+msgstr "en línea recta"
+
+msgid "Map of the route"
+msgstr "Mapa del recorrido"
+
+msgid "%s from the previous stop"
+msgstr "A %s de la parada anterior"
+
+msgid "No location on the map"
+msgstr "Sin ubicación en el mapa"
+
+msgid "Download route (GeoJSON)"
+msgstr "Descargar el recorrido (GeoJSON)"
+
+msgid "Route"
+msgstr "Recorrido"
+
+msgid "Route preview"
+msgstr "Vista previa del recorrido"
+
+msgid "Add stops to see the route on the map."
+msgstr "Agregá paradas para ver el recorrido en el mapa."
+
+msgid "Loading the route…"
+msgstr "Cargando el recorrido…"
+
+msgid "%1$d stops, %2$s km in a straight line."
+msgstr "%1$d paradas, %2$s km en línea recta."
+
+msgid "%d without a location on the map."
+msgstr "%d sin ubicación en el mapa."
+
+msgid "The preview could not be loaded."
+msgstr "No se pudo cargar la vista previa."
+
+msgid "Showing only items with a location on the map."
+msgstr "Se muestran solo los ítems con ubicación en el mapa."
