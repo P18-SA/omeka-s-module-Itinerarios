@@ -107,10 +107,16 @@
     $(document).on('o:sidebar-content-loaded', programar);
     programar();
 
-    // Al abrir la lista de ítems desde el campo de paradas, filtrar por ubicación
-    $(document).on('click', '#properties [data-property-term] .add-value, #properties [data-property-term] .button', function () {
-        eligiendoParada = $(this).closest('[data-property-term]').attr('data-property-term') === 'itinerario:stop';
-    });
+    // Al abrir la lista de ítems desde el campo de paradas, filtrar por ubicación.
+    // En fase de captura: Omeka pide la lista en su propio manejador de clic, y el
+    // filtro tiene que estar decidido antes de esa petición.
+    document.addEventListener('click', function (evento) {
+        if (!evento.target.closest || !evento.target.closest('#properties')) {
+            return;
+        }
+        var campo = evento.target.closest('[data-property-term]');
+        eligiendoParada = !!campo && campo.getAttribute('data-property-term') === 'itinerario:stop';
+    }, true);
     $.ajaxPrefilter(function (options) {
         if (eligiendoParada && /sidebar-select/.test(options.url) && !/has_features=/.test(options.url)) {
             options.url += (options.url.indexOf('?') === -1 ? '?' : '&') + 'has_features=1';
