@@ -23,10 +23,14 @@ class GeoJsonController extends AbstractActionController
     /** @var Settings */
     private $settings;
 
-    public function __construct(ApiManager $api, Settings $settings)
+    /** @var Route */
+    private $route;
+
+    public function __construct(ApiManager $api, Settings $settings, Route $route)
     {
         $this->api = $api;
         $this->settings = $settings;
+        $this->route = $route;
     }
 
     public function indexAction()
@@ -41,7 +45,7 @@ class GeoJsonController extends AbstractActionController
             return $this->notFound();
         }
 
-        $geojson = (new GeoJson(new Route($this->api)))->build($item, $this->siteSlug());
+        $geojson = (new GeoJson($this->route))->build($item, $this->siteSlug());
         $body = json_encode($geojson, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         $filename = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(
             iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $item->displayTitle()) ?: 'itinerario'

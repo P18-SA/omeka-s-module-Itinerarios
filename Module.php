@@ -12,7 +12,9 @@ namespace Itinerarios;
 
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
+use Laminas\Mvc\Controller\AbstractController;
 use Laminas\Mvc\MvcEvent;
+use Laminas\View\Renderer\PhpRenderer;
 use Omeka\Permissions\Acl;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Omeka\Module\AbstractModule;
@@ -43,6 +45,8 @@ class Module extends AbstractModule
         $acl = $this->getServiceLocator()->get('Omeka\Acl');
         // La descarga GeoJSON es pública; el controlador solo sirve itinerarios públicos
         $acl->allow(null, 'Itinerarios\Controller\GeoJson');
+        // El planificador es para visitantes; la API filtra lo que cada uno puede ver
+        $acl->allow(null, 'Itinerarios\Controller\Planificador');
         // La vista previa la usa quien puede editar ítems; la API aplica sus permisos a cada ítem
         $acl->allow(
             [Acl::ROLE_AUTHOR, Acl::ROLE_EDITOR, Acl::ROLE_REVIEWER, Acl::ROLE_SITE_ADMIN, Acl::ROLE_GLOBAL_ADMIN],
@@ -82,6 +86,43 @@ class Module extends AbstractModule
 
         $template = $this->createResourceTemplate($services);
         $services->get('Omeka\Settings')->set(self::SETTING_TEMPLATE, $template->id());
+        require_once __DIR__ . '/src/Ruteo.php'; // al instalar, Omeka todavía no carga src/
+        Ruteo::crearTabla($services->get('Omeka\Connection'));
+    }
+
+    public function upgrade($oldVersion, $newVersion, ServiceLocatorInterface $services)
+    {
+        require_once __DIR__ . '/src/Ruteo.php'; // al actualizar, Omeka todavía no carga src/
+        if (version_compare($oldVersion, '0.3.0', '<')) {
+            // Recorridos por calles (OSRM): cache de respuestas
+            Ruteo::crearTabla($services->get('Omeka\Connection'));
+        }
+    }
+
+    public function getConfigForm(PhpRenderer $renderer)
+    {
+        $settings = $this->getServiceLocator()->get('Omeka\Settings');
+        $form = $this->getServiceLocator()->get('FormElementManager')->get(Form\ConfigForm::class);
+        $form->setData([
+            'osrm_pie' => $settings->get(sprintf(Ruteo::SETTING_URL, 'pie'), Ruteo::URL_POR_DEFECTO['pie']),
+            'osrm_auto' => $settings->get(sprintf(Ruteo::SETTING_URL, 'auto'), Ruteo::URL_POR_DEFECTO['auto']),
+        ]);
+        return $renderer->formCollection($form, false);
+    }
+
+    public function handleConfigForm(AbstractController $controller)
+    {
+        $form = $this->getServiceLocator()->get('FormElementManager')->get(Form\ConfigForm::class);
+        $form->setData($controller->params()->fromPost());
+        if (!$form->isValid()) {
+            $controller->messenger()->addErrors($form->getMessages());
+            return false;
+        }
+        $settings = $this->getServiceLocator()->get('Omeka\Settings');
+        foreach (['pie', 'auto'] as $perfil) {
+            $settings->set(sprintf(Ruteo::SETTING_URL, $perfil), trim($form->getData()['osrm_' . $perfil]));
+        }
+        return true;
     }
 
     /**
@@ -102,6 +143,11 @@ class Module extends AbstractModule
             }
         }
         $settings->delete(self::SETTING_TEMPLATE);
+        require_once __DIR__ . '/src/Ruteo.php';
+        foreach (array_keys(Ruteo::URL_POR_DEFECTO) as $perfil) {
+            $settings->delete(sprintf(Ruteo::SETTING_URL, $perfil));
+        }
+        Ruteo::borrarTabla($services->get('Omeka\Connection'));
 
         $vocabularies = $api->search('vocabularies', ['namespace_uri' => self::NAMESPACE_URI])->getContent();
         foreach ($vocabularies as $vocabulary) {
@@ -124,6 +170,35 @@ class Module extends AbstractModule
             });
         }
         $sharedEventManager->attach('Omeka\Controller\Admin\Item', 'view.show.after', [$this, 'showRoute']);
+        // Ficha pública de un itinerario: mapa del recorrido por calles y paradas
+        $sharedEventManager->attach('Omeka\Controller\Site\Item', 'view.show.after', [$this, 'showSiteRoute']);
+    }
+
+    /**
+     * Mapa del recorrido en la ficha de un itinerario del sitio público.
+     */
+    public function showSiteRoute(Event $event)
+    {
+        $view = $event->getTarget();
+        $item = $view->item;
+        $class = $item ? $item->resourceClass() : null;
+        if (!$class || $class->term() !== self::CLASS_TERM) {
+            return;
+        }
+        $siteSlug = $view->site->slug();
+        $view->headLink()->appendStylesheet($view->assetUrl('vendor/leaflet/dist/leaflet.css', 'Mapping'));
+        $view->headLink()->appendStylesheet($view->assetUrl('css/itinerarios.css', 'Itinerarios'));
+        $view->headScript()->appendFile($view->assetUrl('vendor/leaflet/dist/leaflet.js', 'Mapping'));
+        $view->headScript()->appendFile($view->assetUrl('js/itinerario-mapa.js', 'Itinerarios'), 'text/javascript', ['defer' => 'defer']);
+        echo $view->partial('common/block-layout/itinerario', [
+            'itinerary' => $item,
+            'route' => $this->getServiceLocator()->get('Itinerarios\Route')->forItinerary($item, $siteSlug),
+            'height' => 480,
+            'showList' => true,
+            'showHeading' => false,
+            'geojsonUrl' => $item->isPublic()
+                ? $view->url('itinerarios-geojson', ['id' => $item->id()], ['query' => ['site' => $siteSlug]]) : null,
+        ]);
     }
 
     /**
@@ -138,7 +213,7 @@ class Module extends AbstractModule
             return;
         }
         echo $view->partial('itinerarios/admin/show', [
-            'route' => (new Route($this->getServiceLocator()->get('Omeka\ApiManager')))->forItinerary($item),
+            'route' => $this->getServiceLocator()->get('Itinerarios\Route')->forItinerary($item),
             'geojsonUrl' => $item->isPublic() ? $view->url('itinerarios-geojson', ['id' => $item->id()]) : null,
         ]);
     }
@@ -162,7 +237,7 @@ class Module extends AbstractModule
             return;
         }
         $services = $this->getServiceLocator();
-        $route = new Route($services->get('Omeka\ApiManager'));
+        $route = $services->get('Itinerarios\Route');
         $jsonLd = $event->getParam('jsonLd');
         $jsonLd[self::API_PREFIX . ':route'] = $route->forItinerary($item);
         if ($item->isPublic()) {

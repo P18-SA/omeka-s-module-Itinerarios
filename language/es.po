@@ -111,3 +111,234 @@ msgstr "No se pudo cargar la vista previa."
 
 msgid "Showing only items with a location on the map."
 msgstr "Se muestran solo los ítems con ubicación en el mapa."
+
+msgid "The vocabulary prefix \"%s\" is already used by another vocabulary."
+msgstr "El prefijo de vocabulario «%s» ya lo usa otro vocabulario."
+
+msgid "Routing server, on foot (OSRM)"
+msgstr "Servidor de ruteo a pie (OSRM)"
+
+msgid "Base URL of the OSRM server with the \"foot\" profile, as seen from the Omeka server. Routes follow the streets; without it, maps show only the stops."
+msgstr "URL base del servidor OSRM con el perfil «foot», vista desde el servidor de Omeka. Con él los recorridos siguen las calles; sin él, los mapas muestran solo las paradas."
+
+msgid "Routing server, by car (OSRM)"
+msgstr "Servidor de ruteo en auto (OSRM)"
+
+msgid "Base URL of the OSRM server with the \"car\" profile."
+msgstr "URL base del servidor OSRM con el perfil «car»."
+
+msgid "There are no itineraries yet. Create an item with the \"Itinerary\" template first."
+msgstr "Todavía no hay itinerarios. Primero creá un ítem con la plantilla «Itinerario»."
+
+msgid "Heading"
+msgstr "Título"
+
+msgid "Maximum number of itineraries (0: all)"
+msgstr "Cantidad máxima de itinerarios (0: todos)"
+
+msgid "Itinerary list"
+msgstr "Lista de itinerarios"
+
+msgid "Plan your trip"
+msgstr "Armá tu viaje"
+
+msgid "Introduction"
+msgstr "Introducción"
+
+msgid "The planner uses the items of this site that have a location on the map, a resource type and opening hours (schema:openingHours). Open-air places without opening hours are planned in daylight."
+msgstr "El planificador usa los ítems de este sitio que tienen ubicación en el mapa, tipo de recurso y horario (schema:openingHours). Los lugares al aire libre sin horario se planifican con luz de día."
+
+msgid "Trip planner"
+msgstr "Planificador de viaje"
+
+msgid "%1$d stops, %2$s km along the streets."
+msgstr "%1$d paradas, %2$s km por calles."
+
+msgid "The route along the streets is not available right now: the map shows only the stops."
+msgstr "El recorrido por calles no está disponible en este momento: el mapa muestra solo las paradas."
+
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Route on the map"
+msgstr "Recorrido en el mapa"
+
+msgid "%s of travel between stops"
+msgstr "%s de traslado entre paradas"
+
+msgid "%1$s and %2$s from the previous stop"
+msgstr "%1$s y %2$s desde la parada anterior"
+
+msgid "There are no itineraries yet."
+msgstr "Todavía no hay itinerarios."
+
+msgid "What interests you?"
+msgstr "¿Qué te interesa?"
+
+msgid "When are you coming?"
+msgstr "¿Cuándo venís?"
+
+msgid "Choose places"
+msgstr "Elegí lugares"
+
+msgid "Your plan"
+msgstr "Tu plan"
+
+msgid "Steps of the planner"
+msgstr "Pasos del planificador"
+
+msgid "Choose one or more categories."
+msgstr "Elegí una o más categorías."
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Back"
+msgstr "Volver"
+
+msgid "See places"
+msgstr "Ver lugares"
+
+msgid "Build my plan"
+msgstr "Armar mi plan"
+
+msgid "Arrival date"
+msgstr "Llegada"
+
+msgid "Departure date"
+msgstr "Salida"
+
+msgid "Hours for visits each day"
+msgstr "Horario para visitas cada día"
+
+msgid "From"
+msgstr "Desde"
+
+msgid "To"
+msgstr "Hasta"
+
+msgid "How do you get around?"
+msgstr "¿Cómo te movés?"
+
+msgid "On foot"
+msgstr "A pie"
+
+msgid "By car"
+msgstr "En auto"
+
+msgid "By bicycle"
+msgstr "En bicicleta"
+
+msgid "Pace"
+msgstr "Ritmo"
+
+msgid "Relaxed"
+msgstr "Relajado"
+
+msgid "Moderate"
+msgstr "Moderado"
+
+msgid "Intense"
+msgstr "Intenso"
+
+msgid "Up to 4, 6 or 8 visits a day."
+msgstr "Hasta 4, 6 u 8 visitas por día."
+
+msgid "Leave an hour free for lunch"
+msgstr "Dejar una hora libre para almorzar"
+
+msgid "Loading places…"
+msgstr "Cargando lugares…"
+
+msgid "The places could not be loaded. Try again in a moment."
+msgstr "No se pudieron cargar los lugares. Probá de nuevo en un momento."
+
+msgid "%d places chosen"
+msgstr "%d lugares elegidos"
+
+msgid "Add to my trip"
+msgstr "Agregar a mi viaje"
+
+msgid "Remove from my trip"
+msgstr "Quitar de mi viaje"
+
+msgid "Places not shown because they are closed on your dates or hours: %d."
+msgstr "Lugares que no se muestran porque están cerrados en tus fechas u horarios: %d."
+
+msgid "Right next door"
+msgstr "Está al lado"
+
+msgid "No places of these categories are open on your dates and hours. Try other dates, wider hours or more categories."
+msgstr "No hay lugares de estas categorías abiertos en tus fechas y horarios. Probá otras fechas, un horario más amplio o más categorías."
+
+msgid "Choose at least one place."
+msgstr "Elegí al menos un lugar."
+
+msgid "Building your plan…"
+msgstr "Armando tu plan…"
+
+msgid "Lunch (free time)"
+msgstr "Almuerzo (tiempo libre)"
+
+msgid "Opens at %1$s: you wait %2$d min."
+msgstr "Abre a las %1$s: esperás %2$d min."
+
+msgid "%1$s %2$s (%3$s)"
+msgstr "%1$s %2$s (%3$s)"
+
+msgid "No visits fit on this day."
+msgstr "Este día no entra ninguna visita."
+
+msgid "Not included in the plan"
+msgstr "Lo que no entró en el plan"
+
+msgid "Travel times are estimated: the routing service did not answer."
+msgstr "Los tiempos de traslado son aproximados: el servicio de ruteo no respondió."
+
+msgid "Change places"
+msgstr "Cambiar lugares"
+
+msgid "Change dates"
+msgstr "Cambiar fechas"
+
+msgid "Copy link to this plan"
+msgstr "Copiar el enlace a este plan"
+
+msgid "Link copied."
+msgstr "Enlace copiado."
+
+msgid "Print"
+msgstr "Imprimir"
+
+msgid "Open: %s"
+msgstr "Abre: %s"
+
+msgid "You can visit it: %s"
+msgstr "Podés visitarlo: %s"
+
+msgid "Visit of %d min"
+msgstr "Visita de %d min"
+
+msgid "The day ends at %s."
+msgstr "El día termina a las %s."
+
+msgid "Map of the day"
+msgstr "Mapa del día"
+
+msgid "Map of the places"
+msgstr "Mapa de los lugares"
+
+msgid "See the place"
+msgstr "Ver el lugar"
+
+msgid "Check the dates and hours."
+msgstr "Revisá las fechas y el horario: hasta 7 días y al menos 2 horas por día."
+
+msgid "The planner needs JavaScript."
+msgstr "El planificador necesita JavaScript."
+
+msgid "There are no places ready for the planner yet. Come back soon."
+msgstr "Todavía no hay lugares listos para el planificador. Volvé pronto."

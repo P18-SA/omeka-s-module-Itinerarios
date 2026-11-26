@@ -6,8 +6,11 @@ use Omeka\Api\Representation\ItemRepresentation;
 
 /**
  * Calcula el recorrido de un itinerario a partir de sus paradas y de los puntos de
- * Mapping de cada una. Lo usan la API, el bloque de página, la vista previa del
+ * Mapping de cada una. Lo usan la API, los bloques de página, la vista previa del
  * panel y la exportación GeoJSON.
+ *
+ * La línea del recorrido sigue las calles (OSRM, ver Ruteo). Si el ruteo no está
+ * disponible, route_geometry queda en null y nadie dibuja una recta en su lugar.
  */
 class Route
 {
@@ -17,9 +20,13 @@ class Route
     /** @var ApiManager */
     private $api;
 
-    public function __construct(ApiManager $api)
+    /** @var Ruteo|null */
+    private $ruteo;
+
+    public function __construct(ApiManager $api, ?Ruteo $ruteo = null)
     {
         $this->api = $api;
+        $this->ruteo = $ruteo;
     }
 
     /**
@@ -43,10 +50,11 @@ class Route
             $stops[] = [$item, $this->note($value, $publicOnly)];
         }
 
-        return $this->build($stops, $siteSlug) + [
+        $modo = $this->text($itinerary, 'itinerario:travelMode');
+        return $this->build($stops, $siteSlug, $modo) + [
             'estimated_distance' => $this->text($itinerary, 'itinerario:estimatedDistance'),
             'estimated_duration' => $this->text($itinerary, 'itinerario:estimatedDuration'),
-            'travel_mode' => $this->text($itinerary, 'itinerario:travelMode'),
+            'travel_mode' => $modo,
         ];
     }
 
@@ -56,17 +64,17 @@ class Route
      *
      * @param ItemRepresentation[] $items
      */
-    public function forItems(array $items)
+    public function forItems(array $items, $modo = null)
     {
         return $this->build(array_map(function ($item) {
             return [$item, null];
-        }, $items), null);
+        }, $items), null, $modo);
     }
 
     /**
      * @param array $stops Pares [ItemRepresentation, nota|null] en orden
      */
-    private function build(array $stops, $siteSlug)
+    private function build(array $stops, $siteSlug, $modo = null)
     {
         $out = [];
         $straightLine = 0;
@@ -95,11 +103,53 @@ class Route
                 'distance_from_previous' => $leg,
             ];
         }
+        $calles = $this->streets($out, $modo); // completa los tramos por calle de $out
         return [
             'stops' => $out,
             'stops_without_location' => $withoutLocation,
             'straight_line_distance' => $straightLine,
-        ];
+        ] + $calles;
+    }
+
+    /**
+     * Recorrido por calles entre las paradas con ubicación, en orden. Agrega a cada
+     * parada la distancia y el tiempo por calle desde la anterior.
+     *
+     * routing: "streets" si se calculó, "unavailable" si OSRM no respondió,
+     * null si hay menos de dos paradas con ubicación.
+     */
+    private function streets(array &$stops, $modo)
+    {
+        $vacio = ['routing' => null, 'route_geometry' => null, 'street_distance' => null, 'street_duration' => null,
+            'routing_profile' => Ruteo::perfil($modo)];
+        $conPunto = array_keys(array_filter($stops, function ($s) {
+            return $s['latitude'] !== null;
+        }));
+        foreach ($stops as &$stop) {
+            $stop['street_distance_from_previous'] = null;
+            $stop['travel_time_from_previous'] = null;
+        }
+        unset($stop);
+        if (count($conPunto) < 2) {
+            return $vacio;
+        }
+        $ruta = $this->ruteo ? $this->ruteo->ruta(array_map(function ($i) use ($stops) {
+            return [$stops[$i]['longitude'], $stops[$i]['latitude']];
+        }, $conPunto), Ruteo::perfil($modo)) : null;
+        if (!$ruta) {
+            return ['routing' => 'unavailable'] + $vacio;
+        }
+        foreach ($ruta['legs'] as $n => $leg) {
+            $i = $conPunto[$n + 1];
+            $stops[$i]['street_distance_from_previous'] = $leg['distance'];
+            $stops[$i]['travel_time_from_previous'] = Ruteo::duracion($leg['duration'], $modo);
+        }
+        return [
+            'routing' => 'streets',
+            'route_geometry' => $ruta['geometry'],
+            'street_distance' => $ruta['distance'],
+            'street_duration' => Ruteo::duracion($ruta['duration'], $modo),
+        ] + $vacio;
     }
 
     /**

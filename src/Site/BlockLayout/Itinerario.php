@@ -24,9 +24,13 @@ class Itinerario extends AbstractBlockLayout
     /** @var ApiManager */
     private $api;
 
-    public function __construct(ApiManager $api)
+    /** @var Route */
+    private $route;
+
+    public function __construct(ApiManager $api, Route $route)
     {
         $this->api = $api;
+        $this->route = $route;
     }
 
     public function getLabel()
@@ -96,7 +100,7 @@ class Itinerario extends AbstractBlockLayout
         $siteSlug = $block->page()->site()->slug();
         return $view->partial('common/block-layout/itinerario', [
             'itinerary' => $itinerary,
-            'route' => (new Route($this->api))->forItinerary($itinerary, $siteSlug),
+            'route' => $this->route->forItinerary($itinerary, $siteSlug),
             'height' => max(200, min(1200, (int) ($block->dataValue('height') ?: self::DEFAULT_HEIGHT))),
             'showList' => (bool) $block->dataValue('show_list', '1'),
             'geojsonUrl' => $view->url('itinerarios-geojson', ['id' => $id], ['query' => ['site' => $siteSlug]]),

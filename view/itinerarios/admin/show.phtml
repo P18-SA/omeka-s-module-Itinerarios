@@ -17,7 +17,14 @@ $located = count($route['stops']) - $route['stops_without_location'];
 <div class="itinerario-vista-previa">
     <h3><?php echo $escape($translate('Route')); // @translate ?></h3>
     <p class="itinerario-vista-previa-estado">
+        <?php if ($route['street_distance'] !== null): ?>
+        <?php echo $escape(sprintf($translate('%1$d stops, %2$s km along the streets.'), count($route['stops']), number_format($route['street_distance'] / 1000, 1, ',', '.'))); ?>
+        <?php else: ?>
         <?php echo $escape(sprintf($translate('%1$d stops, %2$s km in a straight line.'), count($route['stops']), number_format($route['straight_line_distance'] / 1000, 1, ',', '.'))); ?>
+        <?php endif; ?>
+        <?php if ($route['routing'] === 'unavailable'): ?>
+        <?php echo $escape($translate('The route along the streets is not available right now: the map shows only the stops.')); ?>
+        <?php endif; ?>
         <?php if ($route['stops_without_location']): ?>
         <?php echo $escape(sprintf($translate('%d without a location on the map.'), $route['stops_without_location'])); ?>
         <?php endif; ?>

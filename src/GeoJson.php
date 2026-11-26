@@ -4,8 +4,10 @@ namespace Itinerarios;
 use Omeka\Api\Representation\ItemRepresentation;
 
 /**
- * Arma el GeoJSON (RFC 7946) de un itinerario: un LineString con el recorrido y un
- * Point por parada. Coordenadas en [longitud, latitud], WGS 84, sin miembro "crs".
+ * Arma el GeoJSON (RFC 7946) de un itinerario: un LineString con el recorrido por
+ * calles y un Point por parada. Coordenadas en [longitud, latitud], WGS 84, sin
+ * miembro "crs". Si el ruteo no está disponible no hay LineString: una recta entre
+ * paradas no es un recorrido que se pueda seguir.
  */
 class GeoJson
 {
@@ -26,13 +28,13 @@ class GeoJson
         $url = $siteSlug ? $itinerary->siteUrl($siteSlug, true) : $itinerary->apiUrl();
 
         $features = [];
-        $line = [];
+        $points = [];
         foreach ($route['stops'] as $stop) {
             if ($stop['latitude'] === null) {
                 continue;
             }
             $position = [$stop['longitude'], $stop['latitude']];
-            $line[] = $position;
+            $points[] = $position;
             $features[] = [
                 'type' => 'Feature',
                 'id' => 'stop-' . $stop['order'],
@@ -44,9 +46,12 @@ class GeoJson
                     'url' => $stop['url'],
                     'note' => $stop['note'],
                     'distance_from_previous' => $stop['distance_from_previous'],
+                    'street_distance_from_previous' => $stop['street_distance_from_previous'],
+                    'travel_time_from_previous' => $stop['travel_time_from_previous'],
                 ],
             ];
         }
+        $line = $route['route_geometry'] ?: [];
         // Un LineString necesita al menos dos posiciones (RFC 7946, 3.1.4)
         if (count($line) >= 2) {
             array_unshift($features, [
@@ -61,6 +66,9 @@ class GeoJson
                     'stops' => count($route['stops']),
                     'stops_without_location' => $route['stops_without_location'],
                     'straight_line_distance' => $route['straight_line_distance'],
+                    'street_distance' => $route['street_distance'],
+                    'street_duration' => $route['street_duration'],
+                    'routing_profile' => $route['routing_profile'],
                     'estimated_distance' => $route['estimated_distance'],
                     'estimated_duration' => $route['estimated_duration'],
                     'travel_mode' => $route['travel_mode'],
@@ -69,9 +77,10 @@ class GeoJson
         }
 
         $collection = ['type' => 'FeatureCollection', 'features' => $features];
-        if ($line) {
-            $lngs = array_column($line, 0);
-            $lats = array_column($line, 1);
+        $todo = array_merge($line, $points);
+        if ($todo) {
+            $lngs = array_column($todo, 0);
+            $lats = array_column($todo, 1);
             $collection['bbox'] = [min($lngs), min($lats), max($lngs), max($lats)];
         }
         return $collection;

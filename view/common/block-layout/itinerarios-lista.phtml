@@ -1,0 +1,48 @@
+<?php
+/**
+ * Bloque «Lista de itinerarios».
+ *
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var string|null $heading
+ * @var array $cards [['itinerary' => ItemRepresentation, 'route' => array, 'image' => string|null]]
+ */
+$escape = $this->plugin('escapeHtml');
+$translate = $this->plugin('translate');
+$km = function ($m) {
+    return $m >= 1000 ? number_format($m / 1000, 1, ',', '.') . ' km' : number_format($m, 0, ',', '.') . ' m';
+};
+?>
+<section class="itinerarios-lista">
+    <?php if ($heading): ?><h2><?php echo $escape($heading); ?></h2><?php endif; ?>
+    <?php if (!$cards): ?>
+    <p><?php echo $escape($translate('There are no itineraries yet.')); // @translate ?></p>
+    <?php else: ?>
+    <ul class="itinerarios-tarjetas">
+        <?php foreach ($cards as $card):
+            $itinerary = $card['itinerary'];
+            $route = $card['route'];
+            $length = is_numeric($route['estimated_distance']) ? (float) $route['estimated_distance'] : $route['street_distance'];
+            $description = $itinerary->displayDescription();
+        ?>
+        <li class="itinerarios-tarjeta">
+            <a class="itinerarios-tarjeta-enlace" href="<?php echo $escape($itinerary->siteUrl()); ?>">
+                <?php if ($card['image']): ?>
+                <img src="<?php echo $escape($card['image']); ?>" alt="" loading="lazy">
+                <?php else: ?>
+                <span class="itinerarios-tarjeta-sin-imagen" aria-hidden="true"></span>
+                <?php endif; ?>
+                <h3><?php echo $escape($itinerary->displayTitle()); ?></h3>
+            </a>
+            <?php if ($description): ?>
+            <p><?php echo $escape(mb_strimwidth($description, 0, 180, '…')); ?></p>
+            <?php endif; ?>
+            <ul class="itinerario-datos">
+                <li><?php echo sprintf($escape($translate('%d stops')), count($route['stops'])); ?></li>
+                <?php if ($length): ?><li><?php echo $escape($km($length)); ?></li><?php endif; ?>
+                <?php if ($route['travel_mode']): ?><li><?php echo $escape($route['travel_mode']); ?></li><?php endif; ?>
+            </ul>
+        </li>
+        <?php endforeach; ?>
+    </ul>
+    <?php endif; ?>
+</section>

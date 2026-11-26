@@ -74,3 +74,184 @@
 .itinerario-vista-previa .itinerario-mapa { height: 360px; }
 .itinerario-vista-previa-estado { margin: .5rem 0; font-size: .9em; }
 .itinerario-solo-ubicados { margin: .5rem 0; padding: .4rem .6rem; background: #fdeced; border-radius: 4px; font-size: .9em; }
+
+.itinerario-aviso { margin: .5rem 0; padding: .5rem .75rem; background: #fff6e0; border-radius: 6px; font-size: .92em; }
+
+/* Lista de itinerarios */
+.itinerarios-lista { margin: 2rem 0; }
+.itinerarios-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.itinerarios-tarjeta { display: flex; flex-direction: column; gap: .25rem; }
+.itinerarios-tarjeta p { margin: 0; }
+.itinerarios-tarjeta-enlace { display: block; color: inherit; text-decoration: none; }
+.itinerarios-tarjeta-enlace:hover h3, .itinerarios-tarjeta-enlace:focus-visible h3 { text-decoration: underline; }
+.itinerarios-tarjeta img, .itinerarios-tarjeta-sin-imagen {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #e6eef0;
+}
+.itinerarios-tarjeta h3 { margin: .6rem 0 .2rem; font-size: 1.15rem; }
+.itinerarios-tarjeta .itinerario-datos { margin: .25rem 0 0; font-size: .9em; }
+
+/* Planificador «Armá tu viaje». El color principal sale de --planificador-acento. */
+.planificador { --planificador-acento: var(--itinerario-color, #0a677c); margin: 2rem 0; }
+.planificador-intro { max-width: 60ch; }
+.planificador-pasos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    font-size: .92em;
+}
+.planificador-pasos li { display: flex; align-items: center; gap: .4rem; opacity: .6; }
+.planificador-pasos li.actual { opacity: 1; font-weight: 700; }
+.planificador-pasos li.hecho { opacity: .85; }
+.planificador-pasos-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    border: 2px solid var(--planificador-acento);
+}
+.planificador-pasos li.actual .planificador-pasos-num,
+.planificador-pasos li.hecho .planificador-pasos-num { background: var(--planificador-acento); color: #fff; }
+.planificador-paso h3:focus { outline: none; }
+
+.planificador-chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1rem 0; padding: 0; }
+.planificador-chip {
+    padding: .55rem 1rem;
+    border: 2px solid var(--planificador-acento);
+    border-radius: 999px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.planificador-chip[aria-pressed=true] { background: var(--planificador-acento); color: #fff; }
+.planificador-chip-n { opacity: .75; }
+
+.planificador-boton {
+    padding: .65rem 1.2rem;
+    border: 2px solid var(--planificador-acento);
+    border-radius: 6px;
+    background: var(--planificador-acento);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.planificador-boton.secundario { background: #fff; color: var(--planificador-acento); }
+.planificador-boton.chico { padding: .35rem .8rem; font-size: .9em; }
+.planificador-boton[aria-pressed=true] { background: #fff; color: var(--planificador-acento); }
+.planificador-boton:disabled { opacity: .45; cursor: not-allowed; }
+.planificador-boton:focus-visible, .planificador-chip:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+.planificador-acciones { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.5rem 0; }
+
+.planificador-form { display: grid; gap: 1.25rem; max-width: 40rem; }
+.planificador-form fieldset { border: 0; margin: 0; padding: 0; }
+.planificador-form legend { font-weight: 600; margin-bottom: .4rem; padding: 0; }
+.planificador-fila { display: flex; flex-wrap: wrap; gap: 1rem; }
+.planificador-campo { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; }
+.planificador-campo input { font: inherit; padding: .45rem .6rem; min-width: 10rem; }
+.planificador-opciones label { display: inline-flex; align-items: center; gap: .3rem; margin-right: 1.25rem; }
+.planificador-ayuda { margin: .3rem 0 0; font-size: .88em; opacity: .75; }
+.planificador-check { display: inline-flex; align-items: center; gap: .4rem; }
+
+.planificador-estado { padding: .6rem .8rem; background: #eef5f7; border-radius: 6px; }
+.planificador-estado.error { background: #fdeced; }
+.planificador-nota { font-size: .92em; opacity: .85; }
+
+.planificador-seleccion { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
+.planificador-lugares { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.planificador-lugar {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: .9rem;
+    padding: .75rem;
+    border: 2px solid rgba(0, 0, 0, .1);
+    border-radius: 8px;
+}
+.planificador-lugar.elegido { border-color: var(--planificador-acento); background: #f2f8f9; }
+.planificador-lugar img, .planificador-sin-imagen {
+    width: 120px; height: 100px; object-fit: cover; border-radius: 6px; background: #e6eef0; display: block;
+}
+.planificador-lugar h4 { margin: .1rem 0 .3rem; }
+.planificador-lugar p { margin: .15rem 0; }
+.planificador-lugar .planificador-boton { margin-top: .5rem; }
+.planificador-tipo { font-size: .85em; text-transform: uppercase; letter-spacing: .03em; opacity: .75; margin: 0; }
+.planificador-horario { font-size: .9em; }
+.planificador-mapa { height: 420px; border-radius: 8px; z-index: 0; }
+.planificador-seleccion .planificador-mapa { position: sticky; top: 1rem; }
+.planificador-marcador {
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--planificador-acento, #0a677c);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+}
+.planificador-marcador.elegido { background: var(--planificador-acento, #0a677c); }
+.planificador-barra {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding: .75rem 0;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, .15);
+}
+.planificador-contador { margin: 0; font-weight: 600; }
+
+.planificador-dia { --planificador-color: var(--planificador-acento); margin: 2rem 0; }
+.planificador-dia h4 { font-size: 1.25rem; border-bottom: 3px solid var(--planificador-color); padding-bottom: .3rem; }
+.planificador-dia .itinerario-marcador { background: var(--planificador-color); }
+.planificador-agenda { list-style: none; margin: 1rem 0; padding: 0; }
+.planificador-visita, .planificador-almuerzo {
+    display: grid;
+    grid-template-columns: 7.5rem 2rem minmax(0, 1fr);
+    gap: .5rem;
+    align-items: start;
+    padding: .55rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+.planificador-almuerzo { grid-template-columns: 7.5rem minmax(0, 1fr); font-style: italic; opacity: .85; }
+.planificador-traslado, .planificador-espera { grid-column: 1 / -1; margin: 0; font-size: .88em; opacity: .75; }
+.planificador-hora { font-weight: 700; font-variant-numeric: tabular-nums; }
+.planificador-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    background: var(--planificador-color); color: #fff; font-weight: 700; font-size: .9em;
+}
+.planificador-visita a { font-weight: 600; }
+.planificador-fuera { padding: 1rem; background: #fff6e0; border-radius: 8px; }
+.planificador-fuera h4 { margin-top: 0; }
+.planificador-fuera li { margin: .35rem 0; }
+.planificador-copiado { font-size: .9em; }
+
+@media (max-width: 760px) {
+    .planificador-seleccion { grid-template-columns: 1fr; }
+    .planificador-seleccion .planificador-mapa { position: static; height: 300px; order: -1; }
+    .planificador-lugar { grid-template-columns: 84px minmax(0, 1fr); }
+    .planificador-lugar img, .planificador-sin-imagen { width: 84px; height: 84px; }
+    .planificador-visita { grid-template-columns: 6.2rem 1.9rem minmax(0, 1fr); }
+    .planificador-almuerzo { grid-template-columns: 6.2rem minmax(0, 1fr); }
+    .planificador-mapa { height: 300px; }
+}
+
+@media print {
+    .planificador-pasos, .planificador-no-imprimir, .planificador-barra { display: none; }
+    .planificador-mapa { height: 320px; break-inside: avoid; }
+    .planificador-dia { break-inside: avoid-page; }
+}

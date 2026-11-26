@@ -8,7 +8,7 @@ use Omeka\Api\Exception\NotFoundException;
 use Omeka\Api\Manager as ApiManager;
 
 /**
- * GET /admin/itinerarios/vista-previa?ids=12,15,40
+ * GET /admin/itinerarios/vista-previa?ids=12,15,40[&modo=A pie]
  *
  * Recorrido de las paradas tal como están en el formulario, antes de guardar.
  * Respeta los permisos de quien edita: un ítem que no puede ver no aparece.
@@ -18,9 +18,13 @@ class PreviewController extends AbstractActionController
     /** @var ApiManager */
     private $api;
 
-    public function __construct(ApiManager $api)
+    /** @var Route */
+    private $route;
+
+    public function __construct(ApiManager $api, Route $route)
     {
         $this->api = $api;
+        $this->route = $route;
     }
 
     public function indexAction()
@@ -34,6 +38,6 @@ class PreviewController extends AbstractActionController
                 continue;
             }
         }
-        return new JsonModel((new Route($this->api))->forItems($items));
+        return new JsonModel($this->route->forItems($items, $this->params()->fromQuery('modo')));
     }
 }

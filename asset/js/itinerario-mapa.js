@@ -4,7 +4,11 @@
  * previa del panel.
  *
  * ItinerarioMapa.dibujar(elemento, recorrido) dibuja o redibuja; recorrido es el JSON
- * de Itinerarios\Route (stops[].latitude, .longitude, .order, .o:title, .url).
+ * de Itinerarios\Route (stops[].latitude, .longitude, .order, .o:title, .url, y
+ * route_geometry: la línea por calles que calcula OSRM).
+ *
+ * La línea sigue las calles. Si no hay route_geometry (ruteo caído) se muestran solo
+ * los marcadores numerados: nunca una recta que cruce las manzanas.
  */
 (function () {
     'use strict';
@@ -56,12 +60,15 @@
             }).bindPopup(popup(stop)).addTo(mapa);
         });
 
-        if (puntos.length > 1) {
+        var limites = puntos.slice();
+        if (recorrido.route_geometry && recorrido.route_geometry.length > 1) {
             var color = getComputedStyle(elemento).getPropertyValue('--itinerario-color').trim() || '#c4141a';
-            L.polyline(puntos, {color: color, weight: 4, opacity: 0.85}).addTo(mapa);
+            var linea = recorrido.route_geometry.map(function (c) { return [c[1], c[0]]; });
+            L.polyline(linea, {color: color, weight: 5, opacity: 0.85, interactive: false}).addTo(mapa);
+            limites = limites.concat(linea);
         }
-        if (puntos.length) {
-            mapa.fitBounds(puntos, {padding: [30, 30], maxZoom: 17});
+        if (limites.length) {
+            mapa.fitBounds(limites, {padding: [30, 30], maxZoom: 17});
         } else {
             mapa.setView([0, 0], 2);
         }

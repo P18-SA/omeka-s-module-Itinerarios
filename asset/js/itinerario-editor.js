@@ -33,6 +33,12 @@
             .filter(Boolean);
     }
 
+    // Modo de recorrido escrito en el formulario (A pie, En auto…): define el ruteo
+    function modoRecorrido() {
+        var campo = document.querySelector('#properties [data-property-term="itinerario:travelMode"] .value:not(.template):not(.delete) textarea');
+        return campo ? campo.value : '';
+    }
+
     function panel() {
         var existente = document.getElementById('itinerario-vista-previa');
         var campo = campoParadas();
@@ -60,28 +66,31 @@
         if (!contenedor) {
             return;
         }
-        var ids = idsParadas().join(',');
+        var ids = idsParadas().join(',') + '|' + modoRecorrido();
+        var soloIds = ids.split('|')[0];
         if (ids === ultimaConsulta) {
             return;
         }
         ultimaConsulta = ids;
         var estado = contenedor.querySelector('.itinerario-vista-previa-estado');
         var mapa = contenedor.querySelector('.itinerario-mapa');
-        if (!ids) {
+        if (!soloIds) {
             estado.textContent = textos.empty;
             mapa.hidden = true;
             return;
         }
         estado.textContent = textos.loading;
-        $.getJSON(urlVistaPrevia, {ids: ids}).done(function (recorrido) {
+        $.getJSON(urlVistaPrevia, {ids: soloIds, modo: modoRecorrido()}).done(function (recorrido) {
             if (ids !== ultimaConsulta) {
                 return; // llegó tarde: ya hay otra consulta más nueva
             }
             var sinUbicacion = recorrido.stops_without_location;
-            estado.textContent = textos.summary
+            var porCalles = recorrido.street_distance !== null && recorrido.street_distance !== undefined;
+            estado.textContent = (porCalles ? textos.summaryStreets : textos.summary)
                 .replace('%1$d', recorrido.stops.length)
-                .replace('%2$s', (recorrido.straight_line_distance / 1000).toFixed(1).replace('.', ','))
-                + (sinUbicacion ? ' ' + textos.withoutLocation.replace('%d', sinUbicacion) : '');
+                .replace('%2$s', ((porCalles ? recorrido.street_distance : recorrido.straight_line_distance) / 1000).toFixed(1).replace('.', ','))
+                + (sinUbicacion ? ' ' + textos.withoutLocation.replace('%d', sinUbicacion) : '')
+                + (recorrido.routing === 'unavailable' ? ' ' + textos.noRouting : '');
             mapa.hidden = recorrido.stops.length === sinUbicacion;
             if (!mapa.hidden) {
                 window.ItinerarioMapa.dibujar(mapa, recorrido);
