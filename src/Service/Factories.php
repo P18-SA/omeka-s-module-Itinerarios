@@ -11,6 +11,7 @@ use Itinerarios\Route;
 use Itinerarios\Ruteo;
 use Itinerarios\Site\BlockLayout\Itinerario;
 use Itinerarios\Site\BlockLayout\ItinerariosLista;
+use Itinerarios\Site\BlockLayout\MapaCapas;
 use Itinerarios\Site\BlockLayout\Planificador;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 
@@ -34,6 +35,8 @@ class Factories implements FactoryInterface
                 return new Itinerario($api, $services->get('Itinerarios\Route'));
             case 'itinerariosLista':
                 return new ItinerariosLista($api, $services->get('Itinerarios\Route'));
+            case 'mapaCapas':
+                return new MapaCapas($api);
             case 'planificador':
                 return new Planificador();
             case 'Itinerarios\Controller\GeoJson':

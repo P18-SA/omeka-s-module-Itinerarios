@@ -28,6 +28,7 @@ return [
             'itinerario' => Service\Factories::class,
             'itinerariosLista' => Service\Factories::class,
             'planificador' => Service\Factories::class,
+            'mapaCapas' => Service\Factories::class,
         ],
     ],
     'controllers' => [

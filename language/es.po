@@ -342,3 +342,21 @@ msgstr "El planificador necesita JavaScript."
 
 msgid "There are no places ready for the planner yet. Come back soon."
 msgstr "Todavía no hay lugares listos para el planificador. Volvé pronto."
+
+msgid "Map by layers"
+msgstr "Mapa por capas"
+
+msgid "Layers (one per item set, in this order)"
+msgstr "Capas (una por colección, en este orden)"
+
+msgid "Show on the map"
+msgstr "Mostrar en el mapa"
+
+msgid "See the record"
+msgstr "Ver la ficha"
+
+msgid "There are no records with a location on the map yet."
+msgstr "Todavía no hay fichas con ubicación en el mapa."
+
+msgid "List of the %d places on the map"
+msgstr "Lista de los %d lugares del mapa"

@@ -102,6 +102,28 @@
 .itinerarios-tarjeta h3 { margin: .6rem 0 .2rem; font-size: 1.15rem; }
 .itinerarios-tarjeta .itinerario-datos { margin: .25rem 0 0; font-size: .9em; }
 
+/* Mapa por capas */
+.mapa-capas { margin: 1.5rem 0; }
+.mapa-capas-filtro { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; border: 0; margin: 0 0 .75rem; padding: 0; }
+.mapa-capas-filtro legend { font-weight: 600; margin-bottom: .4rem; padding: 0; }
+.mapa-capas-filtro label { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
+.mapa-capas-filtro input:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+.mapa-capas-muestra { width: 14px; height: 14px; border-radius: 50%; background: var(--capa-color); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.mapa-capas-cantidad { opacity: .7; }
+.mapa-capas-mapa { width: 100%; max-height: 75vh; min-height: 250px; border-radius: 8px; z-index: 0; }
+.mapa-capas-marcador span {
+    display: block; width: 22px; height: 22px; border-radius: 50%;
+    border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+}
+.mapa-capas-popup { display: flex; gap: .6rem; align-items: flex-start; }
+.mapa-capas-popup img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; }
+.mapa-capas-popup a { font-weight: 600; }
+.mapa-capas-popup p { margin: .2rem 0 0; font-size: .85em; opacity: .75; }
+.mapa-capas-lista { margin-top: 1rem; }
+.mapa-capas-lista summary { cursor: pointer; font-weight: 600; }
+.mapa-capas-lista h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
+@media (max-width: 640px) { .mapa-capas-mapa { max-height: 60vh; } }
+
 /* Planificador «Armá tu viaje». El color principal sale de --planificador-acento. */
 .planificador { --planificador-acento: var(--itinerario-color, #0a677c); margin: 2rem 0; }
 .planificador-intro { max-width: 60ch; }

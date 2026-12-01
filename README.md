@@ -77,6 +77,16 @@ Nace del piloto **Florida Abierta** (Intendencia de Florida, Uruguay), dentro de
 - **Ficha pública del itinerario.** Al abrir una tarjeta, la ficha del ítem muestra el mapa con el recorrido por calles, las paradas numeradas y, en cada una, la distancia y el tiempo desde la anterior.
 - **El recorrido sigue las calles** con el perfil que corresponde al campo *Modo de recorrido*: «A pie» (y bicicleta) usa la red peatonal; «En auto», la de autos, respetando el sentido de las calles. Si el servidor de ruteo no responde, el mapa muestra solo las paradas y lo avisa: **nunca dibuja una recta que cruce las manzanas**.
 
+### Mapa por capas
+
+El bloque **Mapa por capas** muestra todas las fichas del sitio que tienen ubicación, con una capa por colección (por ejemplo Patrimonio, Alojamientos, Agenda y Visitas guiadas), cada una con su color.
+
+- Arriba del mapa, una casilla por capa, con su cantidad de fichas, para mostrarla u ocultarla (también con teclado).
+- Cada marcador abre la ficha.
+- Debajo, la lista de los lugares por capa, para quien no usa el mapa.
+
+Existe porque el bloque «Map by groups» de Mapping necesita MySQL 8.0.24+ o MariaDB 11.7+; este funciona con cualquier base que soporte Omeka.
+
 ### Planificador «Armá tu viaje»
 
 Se agrega con el bloque **Planificador de viaje** en una página del sitio. Para el visitante son cuatro pasos:
@@ -320,6 +330,7 @@ php tests/planificador.php
 | `src/Planificador/` | `Horario` (interpreta `schema:openingHours`), `Lugares` (qué ítems usa el planificador, luz de día) y `Motor` (arma el plan) |
 | `src/Controller/PlanificadorController.php`, `src/Site/BlockLayout/Planificador.php`, `asset/js/planificador.js` | API (`/itinerarios/planificador/lugares` y `/plan`) e interfaz de «Armá tu viaje» |
 | `src/Site/BlockLayout/ItinerariosLista.php` | Bloque «Lista de itinerarios» |
+| `src/Site/BlockLayout/MapaCapas.php`, `asset/js/mapa-capas.js` | Bloque «Mapa por capas»: una capa por colección, con casillas para mostrar u ocultar cada una (alternativa al «Map by groups» de Mapping, que pide MariaDB 11.7+) |
 | `src/Form/ConfigForm.php` | Configuración: URL de OSRM |
 | `tests/planificador.php` | Pruebas del horario y del motor |
 | `src/GeoJson.php`, `src/Controller/GeoJsonController.php` | Descarga GeoJSON (`/itinerarios/{id}/geojson`) |

@@ -1,0 +1,46 @@
+<?php
+/**
+ * Bloque «Mapa por capas».
+ *
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var array $capas [['id', 'titulo', 'color', 'cantidad']]
+ * @var array $puntos [['capa', 'titulo', 'tipo', 'url', 'imagen', 'lat', 'lng']]
+ * @var int $height
+ * @var int $blockId
+ */
+$escape = $this->plugin('escapeHtml');
+$translate = $this->plugin('translate');
+$id = 'mapa-capas-' . (int) $blockId;
+?>
+<section class="mapa-capas" aria-label="<?php echo $escape($translate('Map of the places')); ?>">
+    <fieldset class="mapa-capas-filtro">
+        <legend><?php echo $escape($translate('Show on the map')); // @translate ?></legend>
+        <?php foreach ($capas as $n => $capa): ?>
+        <label>
+            <input type="checkbox" checked data-capa="<?php echo (int) $n; ?>" aria-controls="<?php echo $id; ?>">
+            <span class="mapa-capas-muestra" style="--capa-color: <?php echo $escape($capa['color']); ?>" aria-hidden="true"></span>
+            <?php echo $escape($capa['titulo']); ?>
+            <span class="mapa-capas-cantidad">(<?php echo (int) $capa['cantidad']; ?>)</span>
+        </label>
+        <?php endforeach; ?>
+    </fieldset>
+    <div id="<?php echo $id; ?>" class="mapa-capas-mapa" style="height: <?php echo (int) $height; ?>px"
+        role="region" aria-label="<?php echo $escape($translate('Map of the places')); ?>"
+        data-mapa="<?php echo $escape(json_encode(['capas' => $capas, 'puntos' => $puntos, 'ver' => $translate('See the record')])); // @translate ?>"></div>
+    <?php if (!$puntos): ?>
+    <p class="itinerario-aviso"><?php echo $escape($translate('There are no records with a location on the map yet.')); // @translate ?></p>
+    <?php endif; ?>
+    <details class="mapa-capas-lista">
+        <summary><?php echo $escape(sprintf($translate('List of the %d places on the map'), count($puntos))); // @translate ?></summary>
+        <?php foreach ($capas as $n => $capa): ?>
+        <?php $deCapa = array_filter($puntos, function ($p) use ($n) { return $p['capa'] === $n; }); ?>
+        <?php if (!$deCapa) continue; ?>
+        <h3><?php echo $escape($capa['titulo']); ?></h3>
+        <ul>
+            <?php foreach ($deCapa as $p): ?>
+            <li><a href="<?php echo $escape($p['url']); ?>"><?php echo $escape($p['titulo']); ?></a></li>
+            <?php endforeach; ?>
+        </ul>
+        <?php endforeach; ?>
+    </details>
+</section>
