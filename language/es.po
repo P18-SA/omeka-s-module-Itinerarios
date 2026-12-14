@@ -414,3 +414,6 @@ msgstr "Lugares elegidos: %d"
 
 msgid "Day %d"
 msgstr "Día %d"
+
+msgid "Your location"
+msgstr "Tu ubicación"

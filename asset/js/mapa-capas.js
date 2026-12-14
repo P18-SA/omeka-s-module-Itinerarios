@@ -42,7 +42,7 @@
         var grupos = datos.capas.map(function () { return L.featureGroup().addTo(mapa); });
         datos.puntos.forEach(function (p) {
             var color = datos.capas[p.capa].color;
-            L.marker([p.lat, p.lng], {
+            var marcador = L.marker([p.lat, p.lng], {
                 title: p.titulo,
                 alt: p.titulo,
                 icon: L.divIcon({
@@ -53,6 +53,7 @@
                     popupAnchor: [0, -10]
                 })
             }).bindPopup(popup(p, datos.ver)).addTo(grupos[p.capa]);
+            marcador.on('popupopen', function () { window.Itinerarios.avisar('marcador', {id: p.id}); });
         });
 
         var encuadrar = function () {
@@ -82,6 +83,8 @@
             });
         });
         mapa.once('focus click', function () { mapa.scrollWheelZoom.enable(); });
+        window.Itinerarios.ubicacionAlVer(mapa, datos.yo,
+            L.latLngBounds(datos.puntos.map(function (p) { return [p.lat, p.lng]; })));
     }
 
     function todos() {

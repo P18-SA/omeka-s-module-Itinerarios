@@ -60,6 +60,7 @@ class MapaCapas extends AbstractBlockLayout
         $view->headLink()->appendStylesheet($view->assetUrl('vendor/leaflet/dist/leaflet.css', 'Mapping'));
         $view->headLink()->appendStylesheet($view->assetUrl('css/itinerarios.css', 'Itinerarios'));
         $view->headScript()->appendFile($view->assetUrl('vendor/leaflet/dist/leaflet.js', 'Mapping'));
+        $view->headScript()->appendFile($view->assetUrl('js/ubicacion.js', 'Itinerarios'), 'text/javascript', ['defer' => 'defer']);
         $view->headScript()->appendFile($view->assetUrl('js/mapa-capas.js', 'Itinerarios'), 'text/javascript', ['defer' => 'defer']);
     }
 
@@ -102,6 +103,7 @@ class MapaCapas extends AbstractBlockLayout
                 $tipo = $item->value('dcterms:type');
                 $puntos[] = [
                     'capa' => $capa,
+                    'id' => $item->id(),
                     'titulo' => $item->displayTitle(),
                     'tipo' => $tipo ? (string) $tipo : null,
                     'url' => $item->siteUrl($site->slug()),

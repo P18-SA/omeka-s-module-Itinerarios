@@ -132,6 +132,26 @@ Vi-Sa 20:00-02:00                         cruza la medianoche
 Lunes cerrado                             explícito (sin renglón para un día, también es cerrado)
 ```
 
+### Ubicación del visitante
+
+Cuando el **Mapa por capas** o el mapa del planificador quedan a la vista, el navegador le pregunta al visitante si quiere compartir su ubicación. Si acepta, el mapa marca «Tu ubicación» y se acerca si está entre los lugares; si no, todo sigue igual. Se pregunta una vez por sesión y hace falta HTTPS (o `localhost`). El módulo no guarda ni envía la ubicación.
+
+### Medir el uso desde otro módulo
+
+El módulo no tiene estadísticas propias, pero avisa lo que pasa con eventos de `document`, para que otro módulo o el tema los escuche:
+
+| Evento | `detail` |
+|---|---|
+| `itinerarios:paso` | `paso` (1 a 4), `desdeEnlace` (plan compartido o página recargada) |
+| `itinerarios:categorias` | `categorias` elegidas |
+| `itinerarios:disponibilidad` | `modo`, `ritmo`, `dias`, `anticipacion` (días hasta el viaje) |
+| `itinerarios:favorito` | `id` del ítem, `elegido` (agregado o sacado del viaje) |
+| `itinerarios:plan` | `ids` de los lugares del plan, `dias`, `desdeEnlace` |
+| `itinerarios:compartir`, `itinerarios:imprimir` | |
+| `itinerarios:marcador` | `id` del ítem cuyo marcador se abrió en un mapa |
+| `itinerarios:ubicacion-pedida` | `elemento` del mapa, justo antes de preguntar |
+| `itinerarios:ubicacion` | `estado` (`permitida` o `denegada`), `lat`, `lng` |
+
 ### Descargar el recorrido en GeoJSON
 
 `GET /itinerarios/{id}/geojson`, con `?site=slug` si las URL de las fichas tienen que ser las de un sitio. Devuelve:

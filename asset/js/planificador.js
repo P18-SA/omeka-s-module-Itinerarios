@@ -85,6 +85,13 @@
         });
     }
 
+    // Avisos para medir el uso (ver ubicacion.js y el README); sin nadie escuchando no hacen nada
+    function avisar(nombre, datos) {
+        if (window.Itinerarios) {
+            window.Itinerarios.avisar(nombre, datos);
+        }
+    }
+
     function aMinutos(v) {
         var p = String(v).split(':');
         return p[0] * 60 + +p[1];
@@ -111,7 +118,9 @@
         };
         this.leerHash();
         this.mapas = [];
+        this.desdeEnlace = /plan=/.test(location.hash); // plan compartido o página recargada
         this.mostrar();
+        this.desdeEnlace = false;
     }
 
     Planificador.prototype.leerHash = function () {
@@ -149,6 +158,7 @@
         var paso = this.estado.paso;
         this.mapas.forEach(function (m) { m.remove(); });
         this.mapas = [];
+        avisar('paso', {paso: paso, desdeEnlace: this.desdeEnlace});
         this.raiz.innerHTML = '';
         this.raiz.appendChild(el('h2', {class: 'planificador-titulo', tabindex: '-1', text: t.titulos[paso - 1]}));
         this.raiz.appendChild(el('p', {class: 'planificador-bajada', text: paso === 1 && this.cfg.intro ? this.cfg.intro : t.bajadas[paso - 1]}));
@@ -226,7 +236,10 @@
             var cuenta = el('span', {class: 'planificador-cuenta', 'aria-live': 'polite'});
             var limpiar = el('button', {type: 'button', class: 'planificador-chico', onclick: function () { marcar([]); }},
                 [icono('rotate-ccw', 16), t.clear]);
-            var siguiente = el('button', {type: 'button', class: 'planificador-boton', onclick: function () { self.ir(2); }},
+            var siguiente = el('button', {type: 'button', class: 'planificador-boton', onclick: function () {
+                avisar('categorias', {categorias: s.categorias.slice()});
+                self.ir(2);
+            }},
                 [t.next, icono('arrow-right')]);
             var marcar = function (lista) {
                 s.categorias = lista;
@@ -412,6 +425,8 @@
             s.modo = form.querySelector('input[name=modo]:checked').value;
             s.ritmo = RITMOS[ritmo.value];
             s.almuerzo = almuerzo.checked;
+            avisar('disponibilidad', {modo: s.modo, ritmo: s.ritmo, dias: dias,
+                anticipacion: Math.round((new Date(s.desde) - new Date(self.cfg.hoy)) / 86400000)});
             self.ir(3);
         });
         cuerpo.appendChild(form);
@@ -488,6 +503,7 @@
             } else {
                 s.elegidos.push(id);
             }
+            avisar('favorito', {id: id, elegido: i < 0});
             pintar(id);
             actualizar();
         };
@@ -570,6 +586,10 @@
             self.mapas.push(mapa);
             teselas(mapa);
             mapa.once('focus click', function () { mapa.scrollWheelZoom.enable(); });
+            if (window.Itinerarios) {
+                window.Itinerarios.ubicacionAlVer(mapa, t.yourLocation,
+                    L.latLngBounds(lugares.map(function (l) { return [l.lat, l.lng]; })));
+            }
             lugares.forEach(function (l) {
                 marcadores[l.id] = L.marker([l.lat, l.lng], {
                     title: l.titulo,
@@ -587,7 +607,7 @@
                         el('p', {text: l.tipo}),
                         boton
                     ]);
-                });
+                }).on('popupopen', function () { avisar('marcador', {id: l.id}); });
             });
         };
         var ver = function (cual) {
@@ -623,6 +643,7 @@
         var t = this.t;
         var s = this.estado;
         var cargando = this.estadoTexto(cuerpo, t.building);
+        var desdeEnlace = this.desdeEnlace;
         fetch(this.cfg.plan, {
             method: 'POST',
             headers: {'Content-Type': 'application/json', Accept: 'application/json'},
@@ -639,6 +660,8 @@
             });
         }).then(function (plan) {
             cargando.remove();
+            avisar('plan', {desdeEnlace: desdeEnlace, dias: plan.dias.length,
+                ids: [].concat.apply([], plan.dias.map(function (d) { return d.paradas.map(function (p) { return p.id; }); }))});
             self.dibujarPlan(cuerpo, plan);
         }).catch(function (e) {
             cargando.textContent = e && e.message && !/^\d+$/.test(e.message) ? e.message : t.loadError;
@@ -655,6 +678,7 @@
             this.volver(3, t.changePlaces),
             this.volver(2, t.changeDates),
             el('button', {type: 'button', class: 'planificador-boton secundario', onclick: function () {
+                avisar('compartir');
                 var listo = function () { aviso.textContent = t.copied; };
                 if (navigator.clipboard) {
                     navigator.clipboard.writeText(location.href).then(listo, function () { prompt('', location.href); });
@@ -662,7 +686,7 @@
                     prompt('', location.href);
                 }
             }}, [icono('share-2'), t.share]),
-            el('button', {type: 'button', class: 'planificador-boton secundario', onclick: function () { window.print(); }},
+            el('button', {type: 'button', class: 'planificador-boton secundario', onclick: function () { avisar('imprimir'); window.print(); }},
                 [icono('printer'), t.print]),
             aviso
         ]);

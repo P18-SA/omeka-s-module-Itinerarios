@@ -88,6 +88,8 @@
 .mapa-capas-cantidad { color: var(--iti-suave); font-weight: 400; }
 .mapa-capas-mapa { width: 100%; max-height: 75vh; min-height: 250px; border-radius: var(--iti-radio); z-index: 0; }
 .mapa-capas-marcador span { display: block; box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .45); }
+/* Ubicación del visitante, en cualquiera de los mapas */
+.itinerarios-yo span { display: block; box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; background: #1a73e8; box-shadow: 0 0 0 6px rgb(26 115 232 / .25), 0 1px 4px rgb(0 0 0 / .4); }
 .mapa-capas-popup { display: flex; gap: 10px; align-items: flex-start; }
 .mapa-capas-popup img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
 .mapa-capas-popup a { font-weight: 600; }

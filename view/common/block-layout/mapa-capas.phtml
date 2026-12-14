@@ -4,7 +4,7 @@
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var array $capas [['id', 'titulo', 'color', 'cantidad']]
- * @var array $puntos [['capa', 'titulo', 'tipo', 'url', 'imagen', 'lat', 'lng']]
+ * @var array $puntos [['capa', 'id', 'titulo', 'tipo', 'url', 'imagen', 'lat', 'lng']]
  * @var int $height
  * @var int $blockId
  */
@@ -26,7 +26,8 @@ $id = 'mapa-capas-' . (int) $blockId;
     </fieldset>
     <div id="<?php echo $id; ?>" class="mapa-capas-mapa" style="height: <?php echo (int) $height; ?>px"
         role="region" aria-label="<?php echo $escape($translate('Map of the places')); ?>"
-        data-mapa="<?php echo $escape(json_encode(['capas' => $capas, 'puntos' => $puntos, 'ver' => $translate('See the record')])); // @translate ?>"></div>
+        data-mapa="<?php echo $escape(json_encode(['capas' => $capas, 'puntos' => $puntos, 'ver' => $translate('See the record'), // @translate
+            'yo' => $translate('Your location')])); // @translate ?>"></div>
     <?php if (!$puntos): ?>
     <p class="itinerario-aviso"><?php echo $escape($translate('There are no records with a location on the map yet.')); // @translate ?></p>
     <?php endif; ?>

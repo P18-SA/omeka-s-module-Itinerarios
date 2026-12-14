@@ -41,6 +41,7 @@ class Planificador extends AbstractBlockLayout
         $view->headLink()->appendStylesheet($view->assetUrl('vendor/leaflet/dist/leaflet.css', 'Mapping'));
         $view->headLink()->appendStylesheet($view->assetUrl('css/itinerarios.css', 'Itinerarios'));
         $view->headScript()->appendFile($view->assetUrl('vendor/leaflet/dist/leaflet.js', 'Mapping'));
+        $view->headScript()->appendFile($view->assetUrl('js/ubicacion.js', 'Itinerarios'), 'text/javascript', ['defer' => 'defer']);
         $view->headScript()->appendFile($view->assetUrl('js/planificador.js', 'Itinerarios'), 'text/javascript', ['defer' => 'defer']);
     }
 
