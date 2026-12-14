@@ -91,7 +91,7 @@ Existe porque el bloque «Map by groups» de Mapping necesita MySQL 8.0.24+ o Ma
 
 Se agrega con el bloque **Planificador de viaje** en una página del sitio. Para el visitante son cuatro pasos:
 
-1. **¿Qué te interesa?** Las categorías son los valores de `dcterms:type` (tipo de recurso) de los lugares que el planificador puede usar, con la cantidad de cada una.
+1. **Intereses.** Las categorías son los valores de `dcterms:type` (tipo de recurso) de los lugares que el planificador puede usar, con la cantidad de cada una.
 2. **¿Cuándo venís?** Fechas (hasta 7 días), horario para visitas de cada día, cómo se mueve (a pie, en auto, en bicicleta), ritmo (hasta 4, 6 u 8 visitas por día) y si deja una hora para almorzar.
 3. **Elegí lugares.** Se muestran **solo los lugares que abren en esa disponibilidad**, con su horario, los días en que se pueden visitar y la duración de la visita, en lista y en el mapa. El resto no se recomienda, y se dice cuántos quedaron afuera.
 4. **Tu plan.** Día por día:

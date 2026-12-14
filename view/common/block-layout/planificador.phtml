@@ -12,42 +12,68 @@
 $escape = $this->plugin('escapeHtml');
 $t = $this->plugin('translate');
 $texts = [
-    'stepInterests' => $t('What interests you?'), // @translate
-    'stepAvailability' => $t('When are you coming?'), // @translate
-    'stepPlaces' => $t('Choose places'), // @translate
-    'stepPlan' => $t('Your plan'), // @translate
+    'pasos' => [
+        $t('Interests'), // @translate
+        $t('Availability'), // @translate
+        $t('Place selection'), // @translate
+        $t('Your plan'), // @translate
+    ],
+    'titulos' => [
+        $t('Choose what interests you'), // @translate
+        $t('When and how are you travelling?'), // @translate
+        $t('Choose the places you like'), // @translate
+        $t('Your plan'), // @translate
+    ],
+    'bajadas' => [
+        $t('Mark the categories you like and we will build a trip for you.'), // @translate
+        $t('Dates, hours and pace. With that we choose the places for your trip.'), // @translate
+        $t('All of them are open on your dates and hours. Mark the ones you want to visit with the heart.'), // @translate
+        $t('Day by day, with times, transfers and the route along the streets.'), // @translate
+    ],
     'stepsLabel' => $t('Steps of the planner'), // @translate
-    'chooseCategories' => $t('Choose one or more categories.'), // @translate
+    'categories' => $t('Filter by category'), // @translate
+    'chosenCategories' => $t('%d chosen'), // @translate
+    'selectAll' => $t('Select all'), // @translate
+    'clear' => $t('Clear'), // @translate
     'noPlaces' => $t('There are no places ready for the planner yet. Come back soon.'), // @translate
-    'next' => $t('Next'), // @translate
+    'next' => $t('Continue'), // @translate
     'back' => $t('Back'), // @translate
-    'seePlaces' => $t('See places'), // @translate
     'buildPlan' => $t('Build my plan'), // @translate
+    'dates' => $t('Dates of your visit'), // @translate
+    'datesHelp' => $t('Up to 7 days.'), // @translate
     'arrival' => $t('Arrival date'), // @translate
     'departure' => $t('Departure date'), // @translate
-    'dailyHours' => $t('Hours for visits each day'), // @translate
-    'from' => $t('From'), // @translate
-    'to' => $t('To'), // @translate
+    'dailyHours' => $t('Hours of each day'), // @translate
+    'dailyHoursHelp' => $t('From what time to what time you want to visit places.'), // @translate
+    'hoursFrom' => $t('Start time'), // @translate
+    'hoursTo' => $t('End time'), // @translate
     'mode' => $t('How do you get around?'), // @translate
+    'modeHelp' => $t('We use it to calculate the transfers.'), // @translate
     'pie' => $t('On foot'), // @translate
     'auto' => $t('By car'), // @translate
     'bici' => $t('By bicycle'), // @translate
-    'pace' => $t('Pace'), // @translate
+    'pace' => $t('Activities per day'), // @translate
+    'paceHelp' => $t('Up to 4, 6 or 8 visits a day.'), // @translate
     'relajado' => $t('Relaxed'), // @translate
     'moderado' => $t('Moderate'), // @translate
     'intenso' => $t('Intense'), // @translate
-    'paceHelp' => $t('Up to 4, 6 or 8 visits a day.'), // @translate
-    'lunch' => $t('Leave an hour free for lunch'), // @translate
+    'lunch' => $t('Lunch'), // @translate
+    'lunchHelp' => $t('Between 12:00 and 14:30.'), // @translate
+    'lunchLabel' => $t('Leave an hour free for lunch'), // @translate
     'loading' => $t('Loading places…'), // @translate
     'loadError' => $t('The places could not be loaded. Try again in a moment.'), // @translate
-    'chosen' => $t('%d places chosen'), // @translate
+    'all' => $t('All'), // @translate
+    'view' => $t('View'), // @translate
+    'list' => $t('List'), // @translate
+    'map' => $t('Map'), // @translate
+    'chosen' => $t('Chosen places: %d'), // @translate
     'add' => $t('Add to my trip'), // @translate
     'remove' => $t('Remove from my trip'), // @translate
     'hidden' => $t('Places not shown because they are closed on your dates or hours: %d.'), // @translate
     'nextDoor' => $t('Right next door'), // @translate
     'none' => $t('No places of these categories are open on your dates and hours. Try other dates, wider hours or more categories.'), // @translate
-    'chooseOne' => $t('Choose at least one place.'), // @translate
     'building' => $t('Building your plan…'), // @translate
+    'day' => $t('Day %d'), // @translate
     'lunchItem' => $t('Lunch (free time)'), // @translate
     'wait' => $t('Opens at %1$s: you wait %2$d min.'), // @translate
     'travel' => $t('%1$s %2$s (%3$s)'), // @translate
@@ -61,14 +87,12 @@ $texts = [
     'copied' => $t('Link copied.'), // @translate
     'print' => $t('Print'), // @translate
     'open' => $t('Open: %s'), // @translate
-    'available' => $t('You can visit it: %s'), // @translate
     'visit' => $t('Visit of %d min'), // @translate
     'ends' => $t('The day ends at %s.'), // @translate
     'minutes' => $t('%d min'), // @translate
     'hoursMinutes' => $t('%1$d h %2$02d min'), // @translate
     'dayMap' => $t('Map of the day'), // @translate
     'placesMap' => $t('Map of the places'), // @translate
-    'viewPlace' => $t('See the place'), // @translate
     'invalidDates' => $t('Check the dates and hours.'), // @translate
     'weekdays' => ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'],
 ];
@@ -77,15 +101,13 @@ $config = [
     'lugares' => $this->url('itinerarios-planificador', ['action' => 'lugares']),
     'plan' => $this->url('itinerarios-planificador', ['action' => 'plan']),
     'hoy' => (new DateTimeImmutable('now', new DateTimeZone('America/Montevideo')))->format('Y-m-d'),
+    'intro' => (string) $intro,
     'textos' => $texts,
 ];
 ?>
 <section class="planificador" aria-labelledby="planificador-<?php echo (int) $blockId; ?>">
     <?php if ($heading): ?>
     <h2 id="planificador-<?php echo (int) $blockId; ?>"><?php echo $escape($heading); ?></h2>
-    <?php endif; ?>
-    <?php if ($intro): ?>
-    <p class="planificador-intro"><?php echo nl2br($escape($intro)); ?></p>
     <?php endif; ?>
     <div class="planificador-app" data-config="<?php echo $escape(json_encode($config)); ?>">
         <noscript><?php echo $escape($t('The planner needs JavaScript.')); // @translate ?></noscript>

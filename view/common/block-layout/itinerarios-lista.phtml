@@ -25,22 +25,22 @@ $km = function ($m) {
             $description = $itinerary->displayDescription();
         ?>
         <li class="itinerarios-tarjeta">
-            <a class="itinerarios-tarjeta-enlace" href="<?php echo $escape($itinerary->siteUrl()); ?>">
+            <div class="itinerarios-tarjeta-foto">
                 <?php if ($card['image']): ?>
                 <img src="<?php echo $escape($card['image']); ?>" alt="" loading="lazy">
                 <?php else: ?>
-                <span class="itinerarios-tarjeta-sin-imagen" aria-hidden="true"></span>
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
                 <?php endif; ?>
-                <h3><?php echo $escape($itinerary->displayTitle()); ?></h3>
-            </a>
+            </div>
+            <p class="itinerarios-tarjeta-datos"><?php echo $escape(implode(', ', array_filter([
+                sprintf($translate('%d stops'), count($route['stops'])),
+                $length ? $km($length) : null,
+                $route['travel_mode'],
+            ]))); ?></p>
+            <h3><a href="<?php echo $escape($itinerary->siteUrl()); ?>"><?php echo $escape($itinerary->displayTitle()); ?></a></h3>
             <?php if ($description): ?>
-            <p><?php echo $escape(mb_strimwidth($description, 0, 180, '…')); ?></p>
+            <p class="itinerarios-tarjeta-texto"><?php echo $escape(strip_tags($description)); ?></p>
             <?php endif; ?>
-            <ul class="itinerario-datos">
-                <li><?php echo sprintf($escape($translate('%d stops')), count($route['stops'])); ?></li>
-                <?php if ($length): ?><li><?php echo $escape($km($length)); ?></li><?php endif; ?>
-                <?php if ($route['travel_mode']): ?><li><?php echo $escape($route['travel_mode']); ?></li><?php endif; ?>
-            </ul>
         </li>
         <?php endforeach; ?>
     </ul>

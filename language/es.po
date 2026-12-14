@@ -79,9 +79,6 @@ msgstr "en línea recta"
 msgid "Map of the route"
 msgstr "Mapa del recorrido"
 
-msgid "%s from the previous stop"
-msgstr "A %s de la parada anterior"
-
 msgid "No location on the map"
 msgstr "Sin ubicación en el mapa"
 
@@ -175,32 +172,14 @@ msgstr "%1$s y %2$s desde la parada anterior"
 msgid "There are no itineraries yet."
 msgstr "Todavía no hay itinerarios."
 
-msgid "What interests you?"
-msgstr "¿Qué te interesa?"
-
-msgid "When are you coming?"
-msgstr "¿Cuándo venís?"
-
-msgid "Choose places"
-msgstr "Elegí lugares"
-
 msgid "Your plan"
 msgstr "Tu plan"
 
 msgid "Steps of the planner"
 msgstr "Pasos del planificador"
 
-msgid "Choose one or more categories."
-msgstr "Elegí una o más categorías."
-
-msgid "Next"
-msgstr "Siguiente"
-
 msgid "Back"
 msgstr "Volver"
-
-msgid "See places"
-msgstr "Ver lugares"
 
 msgid "Build my plan"
 msgstr "Armar mi plan"
@@ -210,9 +189,6 @@ msgstr "Llegada"
 
 msgid "Departure date"
 msgstr "Salida"
-
-msgid "Hours for visits each day"
-msgstr "Horario para visitas cada día"
 
 msgid "From"
 msgstr "Desde"
@@ -231,9 +207,6 @@ msgstr "En auto"
 
 msgid "By bicycle"
 msgstr "En bicicleta"
-
-msgid "Pace"
-msgstr "Ritmo"
 
 msgid "Relaxed"
 msgstr "Relajado"
@@ -256,9 +229,6 @@ msgstr "Cargando lugares…"
 msgid "The places could not be loaded. Try again in a moment."
 msgstr "No se pudieron cargar los lugares. Probá de nuevo en un momento."
 
-msgid "%d places chosen"
-msgstr "%d lugares elegidos"
-
 msgid "Add to my trip"
 msgstr "Agregar a mi viaje"
 
@@ -273,9 +243,6 @@ msgstr "Está al lado"
 
 msgid "No places of these categories are open on your dates and hours. Try other dates, wider hours or more categories."
 msgstr "No hay lugares de estas categorías abiertos en tus fechas y horarios. Probá otras fechas, un horario más amplio o más categorías."
-
-msgid "Choose at least one place."
-msgstr "Elegí al menos un lugar."
 
 msgid "Building your plan…"
 msgstr "Armando tu plan…"
@@ -305,7 +272,7 @@ msgid "Change dates"
 msgstr "Cambiar fechas"
 
 msgid "Copy link to this plan"
-msgstr "Copiar el enlace a este plan"
+msgstr "Copiar enlace"
 
 msgid "Link copied."
 msgstr "Enlace copiado."
@@ -315,9 +282,6 @@ msgstr "Imprimir"
 
 msgid "Open: %s"
 msgstr "Abre: %s"
-
-msgid "You can visit it: %s"
-msgstr "Podés visitarlo: %s"
 
 msgid "Visit of %d min"
 msgstr "Visita de %d min"
@@ -330,9 +294,6 @@ msgstr "Mapa del día"
 
 msgid "Map of the places"
 msgstr "Mapa de los lugares"
-
-msgid "See the place"
-msgstr "Ver el lugar"
 
 msgid "Check the dates and hours."
 msgstr "Revisá las fechas y el horario: hasta 7 días y al menos 2 horas por día."
@@ -360,3 +321,96 @@ msgstr "Todavía no hay fichas con ubicación en el mapa."
 
 msgid "List of the %d places on the map"
 msgstr "Lista de los %d lugares del mapa"
+
+msgid "Interests"
+msgstr "Intereses"
+
+msgid "Availability"
+msgstr "Disponibilidad"
+
+msgid "Place selection"
+msgstr "Selección de lugares"
+
+msgid "Choose what interests you"
+msgstr "Elegí lo que te interesa"
+
+msgid "When and how are you travelling?"
+msgstr "¿Cuándo y cómo viajás?"
+
+msgid "Choose the places you like"
+msgstr "Elegí los lugares que te gustan"
+
+msgid "Mark the categories you like and we will build a trip for you."
+msgstr "Marcá las categorías que te gustan y armamos un viaje a tu medida."
+
+msgid "Dates, hours and pace. With that we choose the places for your trip."
+msgstr "Fechas, horarios y a qué ritmo. Con eso elegimos los lugares de tu viaje."
+
+msgid "All of them are open on your dates and hours. Mark the ones you want to visit with the heart."
+msgstr "Todos abren en tus fechas y horarios. Marcá con el corazón los que querés visitar."
+
+msgid "Day by day, with times, transfers and the route along the streets."
+msgstr "Día por día, con horarios, traslados y el recorrido por calles."
+
+msgid "Filter by category"
+msgstr "Filtros por categoría"
+
+msgid "%d chosen"
+msgstr "Elegidas: %d"
+
+msgid "Select all"
+msgstr "Seleccionar todo"
+
+msgid "Clear"
+msgstr "Limpiar"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Dates of your visit"
+msgstr "Fecha de tu visita"
+
+msgid "Up to 7 days."
+msgstr "Hasta 7 días."
+
+msgid "Hours of each day"
+msgstr "Disponibilidad horaria"
+
+msgid "From what time to what time you want to visit places."
+msgstr "Desde y hasta qué hora querés visitar lugares."
+
+msgid "Start time"
+msgstr "Hora de inicio"
+
+msgid "End time"
+msgstr "Hora de fin"
+
+msgid "We use it to calculate the transfers."
+msgstr "Con eso calculamos los traslados."
+
+msgid "Activities per day"
+msgstr "Intensidad de actividades por día"
+
+msgid "Lunch"
+msgstr "Almuerzo"
+
+msgid "Between 12:00 and 14:30."
+msgstr "Entre las 12:00 y las 14:30."
+
+msgid "All"
+msgstr "Todas"
+
+msgid "View"
+msgstr "Vista"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Map"
+msgstr "Mapa"
+
+msgid "Chosen places: %d"
+msgstr "Lugares elegidos: %d"
+
+msgid "Day %d"
+msgstr "Día %d"

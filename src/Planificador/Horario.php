@@ -151,7 +151,7 @@ class Horario
                 return self::hora($f[0]) . '–' . self::hora($f[1]);
             }, $g['franjas']));
         }
-        return implode(' · ', $partes);
+        return implode('; ', $partes);
     }
 
     public static function hora($minutos)
