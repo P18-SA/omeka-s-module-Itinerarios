@@ -148,7 +148,7 @@ class Horario
                 $dias = $corto($g['desde']) . ' a ' . $corto($g['hasta']);
             }
             $partes[] = $dias . ' ' . implode(' y ', array_map(function ($f) {
-                return self::hora($f[0]) . '–' . self::hora($f[1]);
+                return $f === [0, 1440] ? 'las 24 horas' : self::hora($f[0]) . '–' . self::hora($f[1]);
             }, $g['franjas']));
         }
         return implode('; ', $partes);
