@@ -12,7 +12,7 @@ $escape = $this->plugin('escapeHtml');
 $translate = $this->plugin('translate');
 $id = 'mapa-capas-' . (int) $blockId;
 ?>
-<section class="mapa-capas" aria-label="<?php echo $escape($translate('Map of the places')); ?>">
+<section class="mapa-capas">
     <fieldset class="mapa-capas-filtro">
         <legend><?php echo $escape($translate('Show on the map')); // @translate ?></legend>
         <?php foreach ($capas as $n => $capa): ?>
