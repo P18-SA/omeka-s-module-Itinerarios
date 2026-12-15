@@ -4,11 +4,18 @@
 
 <p align="center">Módulo de Omeka S para armar recorridos georreferenciados con paradas ordenadas.</p>
 
-> **Estado: en desarrollo (0.3.0).** Ya tiene el modelo de itinerario con su API, el editor con vista previa en el mapa, recorridos por calles, el bloque de página, la lista de itinerarios, el planificador «Armá tu viaje» y la descarga en GeoJSON. La primera versión estable (v1.0.0) está prevista para diciembre de 2026.
+> **Versión estable 1.0.0** (diciembre de 2026), en uso en el sitio de Florida Abierta.
+
+![Recorrido de un itinerario en el sitio público: paradas numeradas sobre las calles](docs/capturas/sitio-itinerario.jpg)
+
+## English summary
+
+*Itinerarios* is an Omeka S module for georeferenced routes: ordered stops linked to existing items with a location (Mapping module). It adds an admin editor with a live route preview, street-following routes from a self-hosted OSRM server (OpenStreetMap data, no commercial API keys), page blocks for a single route, a list of routes and a layered map, a trip planner that only suggests places open on the visitor's days and hours, and a GeoJSON (RFC 7946) export of each route. Requires Omeka S 4.2 and Mapping 2.3. GPL-3.0. Developed by Súbito Red Desarrollos for the Florida Abierta pilot (Intendencia de Florida, Uruguay). The rest of this document is in Spanish.
 
 ## Tabla de contenidos
 
 - [Badges](#badges)
+- [English summary](#english-summary)
 - [Descripción y contexto](#descripción-y-contexto)
 - [Guía de usuario](#guía-de-usuario)
 - [Modelo de datos y API](#modelo-de-datos-y-api)
@@ -22,13 +29,17 @@
 
 ## Badges
 
-![licencia](https://img.shields.io/badge/licencia-GPL--3.0-blue) ![omeka](https://img.shields.io/badge/Omeka%20S-4.2-orange) ![estado](https://img.shields.io/badge/estado-en%20desarrollo-lightgrey)
+![licencia](https://img.shields.io/badge/licencia-GPL--3.0-blue) ![omeka](https://img.shields.io/badge/Omeka%20S-4.2-orange) ![versión](https://img.shields.io/badge/versión-1.0.0-green)
 
 El badge de SonarCloud que pide la iniciativa Código para el Desarrollo se agrega cuando el repositorio tenga código.
 
 ## Descripción y contexto
 
+### Problema que resuelve
+
 Omeka S permite publicar fichas con un punto en el mapa (módulo [Mapping](https://omeka.org/s/modules/Mapping/)), pero no tiene una forma de **encadenarlas en un recorrido**: una secuencia ordenada de paradas que un visitante puede seguir.
+
+### Qué agrega
 
 Este módulo agrega:
 
@@ -45,7 +56,11 @@ Nace del piloto **Florida Abierta** (Intendencia de Florida, Uruguay), dentro de
 
 ## Guía de usuario
 
-*Se completa con capturas cuando exista la primera versión.*
+| Panel: editor con vista previa del recorrido | Sitio: planificador «Armá tu viaje» | Sitio: mapa por capas |
+|---|---|---|
+| ![Editor de un itinerario en el panel, con las paradas ordenadas y el mapa del recorrido](docs/capturas/panel-editor-recorrido.jpg) | ![Primer paso del planificador: elegir categorías de interés](docs/capturas/sitio-planificador.jpg) | ![Mapa con capas por tipo de ficha](docs/capturas/sitio-mapa-capas.jpg) |
+
+Las capturas son del sitio de Florida Abierta con datos de prueba.
 
 ### Crear un itinerario (panel de administración)
 
@@ -295,7 +310,7 @@ Sin OSRM el módulo funciona, pero los mapas muestran solo las paradas y el plan
 
 ### Instalación
 
-*Disponible desde la versión v1.0.0.* El procedimiento será el estándar de Omeka S:
+El procedimiento es el estándar de Omeka S:
 
 1. Descargar el ZIP del [último release](https://github.com/P18-SA/omeka-s-module-Itinerarios/releases).
 2. Descomprimirlo en la carpeta `modules/` de Omeka S. La carpeta debe llamarse exactamente `Itinerarios`.
